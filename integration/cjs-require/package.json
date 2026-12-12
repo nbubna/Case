@@ -1,0 +1,11 @@
+{
+  "name": "case-integration-cjs",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node smoke.cjs"
+  },
+  "dependencies": {
+    "case": "file:../.."
+  }
+}

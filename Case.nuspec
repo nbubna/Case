@@ -2,17 +2,19 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata>
     <id>Case</id>
-    <title>Case (Javascript)</title>
+    <title>Case (JavaScript)</title>
     <version>$version$</version>
     <authors>Nathan Bubna</authors>
     <owners>nbubna</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <copyright>2020</copyright>
+    <copyright>2026</copyright>
     <projectUrl>https://github.com/nbubna/Case</projectUrl>
+    <licenseUrl>https://mit-license.org/</licenseUrl>
     <description>An extensible utility to convert, identify, and flip string case.</description>
-    <tags>case string typescript javascript snake constant header kebab flip sentence title camel pascal upper lower capital</tags>
+    <tags>case string typescript javascript snake constant header kebab flip sentence title camel pascal upper lower capital acronym</tags>
   </metadata>
   <files>
-    <file src="dist/*.js" target="dist" />
+    <file src="dist/**" target="dist" />
+    <file src="MIGRATION-v2.md" target="" />
   </files>
 </package>

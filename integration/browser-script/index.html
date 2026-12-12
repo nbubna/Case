@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Case browser script integration</title>
+    <script src="../../dist/Case.min.js"></script>
+  </head>
+  <body>
+    <p id="status">pending</p>
+    <script>
+      var result = window.Case.camel("foo_bar") + ":" + window.Case.constant("useHTTP2");
+      document.getElementById("status").textContent =
+        result === "fooBar:USE_HTTP2" ? "browser-script integration OK" : "failed: " + result;
+    </script>
+  </body>
+</html>
