@@ -274,7 +274,7 @@ describe("Acronym support (#19)", () => {
 describe("Historical issues & edge cases", () => {
   it("#1 - single letter word decamel-izing", () => {
     expect(Case.snake("thisIsATest")).toBe("this_is_a_test");
-    expect(Case.capital("thisIsATestByESHAResearch")).toBe("This Is A Test By ESHA Research");
+    expect(Case.capital("thisIsATestByNASAEngineers")).toBe("This Is A Test By NASA Engineers");
   });
 
   it("#7 - diacritics", () => {
