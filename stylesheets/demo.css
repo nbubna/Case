@@ -174,20 +174,20 @@ footer {
 
 /* Interactive Demo */
 #case-demo {
-  margin: 12px 0 28px;
+  margin: 10px 0 24px;
 }
 
 .case-demo-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 10px;
   flex-wrap: wrap;
 }
 
 .case-demo-hint {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: #475569;
 }
 
@@ -195,7 +195,7 @@ footer {
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
   border-radius: 4px;
-  padding: 1px 6px;
+  padding: 1px 5px;
   font-size: 0.85em;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -204,9 +204,9 @@ footer {
   background: #0f172a;
   color: #fff;
   border: none;
-  border-radius: 6px;
-  padding: 6px 14px;
-  font-size: 0.85rem;
+  border-radius: 5px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -217,8 +217,8 @@ footer {
 }
 
 .case-demo-group {
-  margin: 20px 0 8px !important;
-  font-size: 0.78rem !important;
+  margin: 12px 0 4px !important;
+  font-size: 0.72rem !important;
   font-weight: 700 !important;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -226,11 +226,15 @@ footer {
 }
 
 .case-demo-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 10px 12px;
-  margin-bottom: 8px;
+  border-radius: 6px;
+  padding: 5px 8px;
+  margin-bottom: 4px;
   transition: border-color 0.15s ease;
 }
 
@@ -242,9 +246,10 @@ footer {
 .case-demo-expr {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 13px;
+  font-size: 12.5px;
+  min-width: 0;
 }
 
 .case-demo-fn,
@@ -257,12 +262,12 @@ footer {
 
 .case-demo-input {
   flex: 1 1 auto;
-  min-width: 120px;
+  min-width: 80px;
   font-family: inherit;
-  font-size: 13px;
-  padding: 5px 8px;
+  font-size: 12.5px;
+  padding: 3px 6px;
   border: 1px solid #cbd5e1;
-  border-radius: 5px;
+  border-radius: 4px;
   background: #ffffff;
   color: #0f172a;
 }
@@ -270,7 +275,7 @@ footer {
 .case-demo-input:focus {
   outline: none;
   border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
 }
 
 .case-demo-send {
@@ -278,9 +283,9 @@ footer {
   background: #2563eb;
   color: #ffffff;
   border: none;
-  border-radius: 5px;
-  padding: 5px 11px;
-  font-size: 13px;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
   line-height: 1.2;
@@ -293,20 +298,18 @@ footer {
 
 .case-demo-output {
   display: block;
-  margin-top: 7px;
-  padding: 5px 9px;
-  border-radius: 5px;
+  min-height: 22px;
+  padding: 3px 8px;
+  border-radius: 4px;
   background: #ecfdf5;
   color: #065f46;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   word-break: break-word;
 }
 
 .case-demo-output.case-demo-empty {
   background: transparent;
-  color: #94a3b8;
-  padding: 2px 2px 0;
 }
 
 .case-demo-output.case-demo-undef {
@@ -315,20 +318,18 @@ footer {
 }
 
 .case-demo-note {
-  margin-top: 6px;
-  font-size: 0.82rem;
+  grid-column: 1 / -1;
+  font-size: 0.78rem;
   color: #64748b;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .inner {
-    padding: 24px 18px !important;
+    padding: 24px 16px !important;
     border-radius: 0;
   }
-  .case-demo-expr {
-    flex-wrap: wrap;
-  }
-  .case-demo-input {
-    width: 100%;
+  .case-demo-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
   }
 }

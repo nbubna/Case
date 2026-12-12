@@ -2,7 +2,7 @@
 title: Case
 ---
 
-<link rel="stylesheet" href="stylesheets/demo.css?v=2">
+<link rel="stylesheet" href="stylesheets/demo.css?v=3">
 
 <div class="case-badges">
   <a href="https://github.com/nbubna/Case/actions/workflows/ci.yml"><img src="https://github.com/nbubna/Case/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -34,7 +34,7 @@ title: Case
 
 <div id="case-demo"></div>
 <script src="Case.min.js"></script>
-<script src="demo.js"></script>
+<script src="demo.js?v=2"></script>
 
 ## Usage
 

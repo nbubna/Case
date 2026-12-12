@@ -5,7 +5,7 @@
       items: [
         { fn: "upper", value: "don't_stop_believin" },
         { fn: "lower", value: "THIS_IS_A_SHOUTING_EXAMPLE" },
-        { fn: "capital", value: "thisIsATestByESHAResearch" },
+        { fn: "capital", value: "thisIsATestByNASAEngineers" },
       ],
     },
     {
@@ -123,11 +123,11 @@
 
         var out = document.createElement("output");
         out.className = "case-demo-output case-demo-empty";
-        out.textContent = "→ press ↵";
+        out.textContent = "";
 
         function execute() {
           var res = item.run ? item.run(input.value) : Case[item.fn](input.value);
-          out.textContent = "→ " + formatResult(res, Boolean(item.note));
+          out.textContent = formatResult(res, Boolean(item.note));
           out.classList.remove("case-demo-empty");
           out.classList.toggle("case-demo-undef", res === undefined);
         }
