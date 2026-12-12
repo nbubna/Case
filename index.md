@@ -1,17 +1,26 @@
-### Case: An extensible utility to convert, identify, and flip string case.
+---
+title: Case
+---
 
-**Install:** `npm install case` (little 'c' due to NPM restrictions; currently 1.6.3 until 2.0.0 is released)  
-**2.0.0 release candidate:** `npm install case@next` (ESM-only, Node ≥ 22.12.0)  
-**Browser:** [Case.min.js][min] or [Case.js][full] (attaches `window.Case`)  
-**NuGet:** `Install-Package Case`
+<link rel="stylesheet" href="stylesheets/demo.css">
 
-[![CI](https://github.com/nbubna/Case/actions/workflows/ci.yml/badge.svg)](https://github.com/nbubna/Case/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/case.svg)](https://www.npmjs.com/package/case)
-[![npm downloads](https://img.shields.io/npm/dm/case.svg)](https://www.npmjs.com/package/case)
+<div class="case-badges">
+  <a href="https://github.com/nbubna/Case/actions/workflows/ci.yml"><img src="https://github.com/nbubna/Case/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/case"><img src="https://img.shields.io/npm/v/case.svg" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/case"><img src="https://img.shields.io/npm/dm/case.svg" alt="npm downloads"></a>
+  <a class="case-gh-link" href="https://github.com/nbubna/Case">View on GitHub →</a>
+</div>
 
-> **Upgrading from 1.x?** See the [migration guide][migration] and [changelog][changelog].
-> Version 2.0.0 is an ESM-only TypeScript rewrite that requires Node.js 22.12.0 or newer.
-> Stay on 1.6.3 if you need the old UMD/CommonJS build.
+<div class="case-install-grid">
+  <div><strong>Install (1.6.3)</strong><code>npm install case</code></div>
+  <div><strong>2.0.0 RC (ESM · Node ≥ 22.12)</strong><code>npm install case@next</code></div>
+  <div><strong>Browser</strong><span><a href="https://unpkg.com/case/dist/Case.min.js">Case.min.js</a> · <a href="https://unpkg.com/case/dist/Case.js">Case.js</a></span></div>
+  <div><strong>NuGet</strong><code>Install-Package Case</code></div>
+</div>
+
+<div class="case-callout">
+  <strong>Upgrading from 1.x?</strong> See the <a href="https://github.com/nbubna/Case/blob/main/MIGRATION-v2.md">migration guide</a> and <a href="https://github.com/nbubna/Case/blob/main/CHANGELOG.md">changelog</a>. Version 2.0.0 is an ESM-only TypeScript rewrite requiring Node.js ≥ 22.12.0.
+</div>
 
 [NuGet]: http://nuget.org/packages/Case/
 [min]: https://unpkg.com/case/dist/Case.min.js
@@ -23,7 +32,6 @@
 
 ## Try It
 
-<link rel="stylesheet" href="stylesheets/demo.css">
 <div id="case-demo"></div>
 <script src="Case.min.js"></script>
 <script src="demo.js"></script>
