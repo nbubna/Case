@@ -1,2 +1,6 @@
 /node_modules/
-/dist/*.nupkg
+/dist/
+/coverage/
+integration/*/node_modules/
+.DS_Store
+*.nupkg
