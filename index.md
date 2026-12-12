@@ -21,6 +21,13 @@
 [changelog]: https://github.com/nbubna/Case/blob/main/CHANGELOG.md
 [migration]: https://github.com/nbubna/Case/blob/main/MIGRATION-v2.md
 
+## Try It
+
+<link rel="stylesheet" href="stylesheets/demo.css">
+<div id="case-demo"></div>
+<script src="Case.min.js"></script>
+<script src="demo.js"></script>
+
 ## Usage
 
 ```javascript
