@@ -2,7 +2,7 @@
 title: Case
 ---
 
-<link rel="stylesheet" href="stylesheets/demo.css">
+<link rel="stylesheet" href="stylesheets/demo.css?v=2">
 
 <div class="case-badges">
   <a href="https://github.com/nbubna/Case/actions/workflows/ci.yml"><img src="https://github.com/nbubna/Case/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
