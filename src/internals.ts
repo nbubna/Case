@@ -125,7 +125,22 @@ const splitExactAcronyms = (s: string, table: AcronymTable): string => {
 
 export const _: CaseInternals = {
   re,
-  types: [],
+  types: [
+    "lower",
+    "snake",
+    "constant",
+    "camel",
+    "kebab",
+    "dot",
+    "path",
+    "flat",
+    "upper",
+    "capital",
+    "header",
+    "pascal",
+    "title",
+    "sentence",
+  ],
   acronyms,
   unicodes,
   regexps,

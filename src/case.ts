@@ -169,7 +169,7 @@ export function sentence(
 const isOfOptions = (value: unknown): value is CaseOfOptions =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-const acronymAwareTypes = new Set([
+const acronymAwareTypes = /*#__PURE__*/ new Set([
   "snake",
   "constant",
   "camel",
@@ -181,6 +181,13 @@ const acronymAwareTypes = new Set([
   "pascal",
   "title",
 ]);
+
+const specialOfDispatch: Record<string, (str: string, opts: CaseOfOptions) => string> = {
+  sentence: (str, opts) => sentenceWith(str, opts.names ?? null, opts.abbreviations, opts.acronyms),
+  lower: (str, opts) => lowerWith(str, undefined, undefined, opts.acronyms),
+  upper: (str, opts) => upperWith(str, undefined, undefined, opts.acronyms),
+  capital: (str, opts) => capitalWith(str, undefined, undefined, opts.acronyms),
+};
 
 export function of(str: string): CaseType | undefined;
 export function of(str: string, options: CaseOfOptions): CaseType | undefined;
@@ -215,14 +222,9 @@ export function of(str: string, ...args: unknown[]): CaseType | undefined {
     }
     let result: string;
     if (opts) {
-      if (name === "sentence") {
-        result = sentenceWith(str, opts.names ?? null, opts.abbreviations, opts.acronyms);
-      } else if (opts.acronyms !== undefined && name === "lower") {
-        result = lowerWith(str, undefined, undefined, opts.acronyms);
-      } else if (opts.acronyms !== undefined && name === "upper") {
-        result = upperWith(str, undefined, undefined, opts.acronyms);
-      } else if (opts.acronyms !== undefined && name === "capital") {
-        result = capitalWith(str, undefined, undefined, opts.acronyms);
+      const special = specialOfDispatch[name];
+      if (special) {
+        result = special(str, opts);
       } else if (opts.acronyms !== undefined && acronymAwareTypes.has(name)) {
         result = (converter as (s: string, acronyms?: readonly string[]) => string)(
           str,
@@ -288,26 +290,5 @@ const Case: CaseAPI = {
   title,
   sentence,
 };
-
-const builtInTypes: readonly [string, CaseConverter][] = [
-  ["lower", lower],
-  ["snake", snake],
-  ["constant", constant],
-  ["camel", camel],
-  ["kebab", kebab],
-  ["dot", dot],
-  ["path", path],
-  ["flat", flat],
-  ["upper", upper],
-  ["capital", capital],
-  ["header", header],
-  ["pascal", pascal],
-  ["title", title],
-  ["sentence", sentence],
-];
-
-for (const [name, fn] of builtInTypes) {
-  type(name, fn);
-}
 
 export default Case;
