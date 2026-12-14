@@ -114,9 +114,9 @@ Case.<span class="hljs-title function_">capital</span>(<span class="hljs-string"
           <tr><th>Function</th><th>Example</th><th>Result</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>Case.upper(str, fill?, noApostrophes?)</code></td><td><code>Case.upper("foo_bar")</code></td><td><code>'FOO BAR'</code></td></tr>
-          <tr><td><code>Case.lower(str, fill?, noApostrophes?)</code></td><td><code>Case.lower("fooBar")</code></td><td><code>'foo bar'</code></td></tr>
-          <tr><td><code>Case.capital(str, fill?, noApostrophes?)</code></td><td><code>Case.capital("foo_v_bar")</code></td><td><code>'Foo V Bar'</code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">upper</span>(<span class="hljs-params">str, fill?, noApostrophes?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">upper</span>(<span class="hljs-string">&quot;foo_bar&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;FOO BAR&#39;</span></code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">lower</span>(<span class="hljs-params">str, fill?, noApostrophes?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">lower</span>(<span class="hljs-string">&quot;fooBar&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;foo bar&#39;</span></code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">capital</span>(<span class="hljs-params">str, fill?, noApostrophes?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">capital</span>(<span class="hljs-string">&quot;foo_v_bar&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;Foo V Bar&#39;</span></code></td></tr>
         </tbody>
       </table>
 
@@ -126,15 +126,15 @@ Case.<span class="hljs-title function_">capital</span>(<span class="hljs-string"
           <tr><th>Function</th><th>Example</th><th>Result</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>Case.snake(str, acronyms?)</code></td><td><code>Case.snake("Foo bar!")</code></td><td><code>'foo_bar'</code></td></tr>
-          <tr><td><code>Case.pascal(str, acronyms?)</code></td><td><code>Case.pascal("foo.bar")</code></td><td><code>'FooBar'</code></td></tr>
-          <tr><td><code>Case.camel(str, acronyms?)</code></td><td><code>Case.camel("foo, bar")</code></td><td><code>'fooBar'</code></td></tr>
-          <tr><td><code>Case.kebab(str, acronyms?)</code></td><td><code>Case.kebab("Foo? Bar.")</code></td><td><code>'foo-bar'</code></td></tr>
-          <tr><td><code>Case.header(str, acronyms?)</code></td><td><code>Case.header("fooBar=")</code></td><td><code>'Foo-Bar'</code></td></tr>
-          <tr><td><code>Case.constant(str, acronyms?)</code></td><td><code>Case.constant("Foo-Bar")</code></td><td><code>'FOO_BAR'</code></td></tr>
-          <tr><td><code>Case.dot(str, acronyms?)</code></td><td><code>Case.dot("userAccountId")</code></td><td><code>'user.account.id'</code></td></tr>
-          <tr><td><code>Case.path(str, acronyms?)</code></td><td><code>Case.path("userAccountId")</code></td><td><code>'user/account/id'</code></td></tr>
-          <tr><td><code>Case.flat(str, acronyms?)</code></td><td><code>Case.flat("userAccountId")</code></td><td><code>'useraccountid'</code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">snake</span>(<span class="hljs-params">str, acronyms?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">snake</span>(<span class="hljs-string">&quot;Foo bar!&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;foo_bar&#39;</span></code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">pascal</span>(<span class="hljs-params">str, acronyms?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">pascal</span>(<span class="hljs-string">&quot;foo.bar&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;FooBar&#39;</span></code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">camel</span>(<span class="hljs-params">str, acronyms?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">camel</span>(<span class="hljs-string">&quot;foo, bar&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;fooBar&#39;</span></code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">kebab</span>(<span class="hljs-params">str, acronyms?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">kebab</span>(<span class="hljs-string">&quot;Foo? Bar.&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;foo-bar&#39;</span></code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">header</span>(<span class="hljs-params">str, acronyms?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">header</span>(<span class="hljs-string">&quot;fooBar=&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;Foo-Bar&#39;</span></code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">constant</span>(<span class="hljs-params">str, acronyms?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">constant</span>(<span class="hljs-string">&quot;Foo-Bar&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;FOO_BAR&#39;</span></code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">dot</span>(<span class="hljs-params">str, acronyms?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">dot</span>(<span class="hljs-string">&quot;userAccountId&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;user.account.id&#39;</span></code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">path</span>(<span class="hljs-params">str, acronyms?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">path</span>(<span class="hljs-string">&quot;userAccountId&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;user/account/id&#39;</span></code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">flat</span>(<span class="hljs-params">str, acronyms?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">flat</span>(<span class="hljs-string">&quot;userAccountId&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;useraccountid&#39;</span></code></td></tr>
         </tbody>
       </table>
 
@@ -144,9 +144,9 @@ Case.<span class="hljs-title function_">capital</span>(<span class="hljs-string"
           <tr><th>Function</th><th>Example</th><th>Result</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>Case.title(str, acronyms?)</code></td><td><code>Case.title("the lord of the rings: a tale of two towers")</code></td><td><code>'The Lord of the Rings: A Tale of Two Towers'</code></td></tr>
-          <tr><td><code>Case.sentence(str, names?, abbreviations?)</code></td><td><code>Case.sentence('"foo!" said bar', ["Bar"])</code></td><td><code>'"Foo!" said Bar'</code></td></tr>
-          <tr><td></td><td><code>Case.sentence("the 12 oz. can", null, ["oz"])</code></td><td><code>'The 12 oz. can'</code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">title</span>(<span class="hljs-params">str, acronyms?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">title</span>(<span class="hljs-string">&quot;the lord of the rings: a tale of two towers&quot;</span>)</code></td><td><code class="hljs"><span class="hljs-string">&#39;The Lord of the Rings: A Tale of Two Towers&#39;</span></code></td></tr>
+          <tr><td><code class="hljs">Case.<span class="hljs-title function_">sentence</span>(<span class="hljs-params">str, names?, abbreviations?</span>)</code></td><td><code class="hljs">Case.<span class="hljs-title function_">sentence</span>(<span class="hljs-string">&#39;&quot;foo!&quot; said bar&#39;</span>, [<span class="hljs-string">&quot;Bar&quot;</span>])</code></td><td><code class="hljs"><span class="hljs-string">&#39;&quot;Foo!&quot; said Bar&#39;</span></code></td></tr>
+          <tr><td></td><td><code class="hljs">Case.<span class="hljs-title function_">sentence</span>(<span class="hljs-string">&quot;the 12 oz. can&quot;</span>, <span class="hljs-literal">null</span>, [<span class="hljs-string">&quot;oz&quot;</span>])</code></td><td><code class="hljs"><span class="hljs-string">&#39;The 12 oz. can&#39;</span></code></td></tr>
         </tbody>
       </table>
       <p><code>Case.sentence(str, names, abbreviations)</code> accepts an array of proper names that should be capitalized regardless of location in the sentence, plus an optional list of abbreviations (words that end in a period without ending a sentence).</p>
