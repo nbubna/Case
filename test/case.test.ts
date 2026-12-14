@@ -277,11 +277,61 @@ describe("Acronym support (#19)", () => {
   });
 
   it("splits exact acronyms without breaking non-acronym words", () => {
-    Case.acronym("HTTP");
+    Case.acronym("HTTP", "ID", "OS");
     expect(Case.snake("getHTTPClientForServer")).toBe("get_http_client_for_server");
     expect(Case.snake("HTTPS")).toBe("https");
+    expect(Case.snake("VALID")).toBe("valid");
+    expect(Case.pascal("ANDROID")).toBe("Android");
+    expect(Case.snake("BIOS")).toBe("bios");
+    expect(Case.snake("getVALIDClient")).toBe("get_valid_client");
     expect(Case.applyAcronymsTest).toBeUndefined();
     expect(_.applyAcronyms("use http now")).toBe("use HTTP now");
+  });
+
+  it("supports per-call acronyms parameter and Case.of({ acronyms })", () => {
+    // Per-call without any global registration
+    expect(Case.pascal("http_client", ["HTTP"])).toBe("HTTPClient");
+    expect(Case.camel("get_oauth_token", ["OAuth"])).toBe("getOAuthToken");
+    expect(Case.snake("OAuthTokenManager", ["OAuth"])).toBe("oauth_token_manager");
+    expect(Case.header("http_api", ["HTTP", "API"])).toBe("HTTP-API");
+    expect(Case.title("working with oauth and ios", ["OAuth", "iOS"])).toBe(
+      "Working With OAuth and iOS",
+    );
+    expect(Case.dot("iOSAppDelegate", ["iOS"])).toBe("ios.app.delegate");
+    expect(Case.path("iOSAppDelegate", ["iOS"])).toBe("ios/app/delegate");
+    expect(Case.flat("iOSAppDelegate", ["iOS"])).toBe("iosappdelegate");
+    expect(Case.kebab("iOSAppDelegate", ["iOS"])).toBe("ios-app-delegate");
+    expect(Case.constant("iOSAppDelegate", ["iOS"])).toBe("IOS_APP_DELEGATE");
+    expect(Case.pascal("http_client", [""])).toBe("HttpClient");
+
+    // Global registration stays untouched
+    expect(Case.pascal("http_client")).toBe("HttpClient");
+
+    // Per-call overrides global acronyms (and [] opts out completely)
+    Case.acronym("HTTP");
+    expect(Case.pascal("http_client")).toBe("HTTPClient");
+    expect(Case.pascal("http_client", [])).toBe("HttpClient");
+    expect(Case.pascal("http_api", ["API"])).toBe("HttpAPI");
+
+    // Direct Map mutations invalidate the compiled cache
+    expect(Case._.acronyms.delete("http")).toBe(true);
+    expect(Case.pascal("http_client")).toBe("HttpClient");
+
+    // Case.of({ acronyms }) works across converters without polluting fill/names
+    expect(Case.of("HTTPClient", { acronyms: ["HTTP"] })).toBe("pascal");
+    expect(Case.of("OAuth Token", { acronyms: ["OAuth"] })).toBe("capital");
+    expect(Case.of("Use HTTP now.", { acronyms: ["HTTP"] })).toBe("sentence");
+    expect(Case.of("hello world", { acronyms: ["HTTP"] })).toBe("lower");
+    expect(Case.of("HELLO WORLD", { acronyms: ["HTTP"] })).toBe("upper");
+    Case.acronym("HTTP");
+    expect(Case.of("HttpClient", { acronyms: [] })).toBe("pascal");
+  });
+
+  it("handles leading uppercase acronyms in camel without global registration", () => {
+    expect(Case.camel("HTTPClient")).toBe("httpClient");
+    expect(Case.camel("HTTP2Server")).toBe("http2Server");
+    expect(Case.camel("AWord")).toBe("aWord");
+    expect(Case.pascal("HTTPClient")).toBe("HTTPClient");
   });
 });
 

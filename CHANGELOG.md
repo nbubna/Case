@@ -19,7 +19,7 @@ First release candidate for 2.0.0, published under the `next` dist-tag (`npm ins
 ### Added
 
 - **New built-in converters**: `Case.dot` (`foo.bar`), `Case.path` (`foo/bar`), and `Case.flat` (`foobar`), with named exports, `Case.of()` support, and `case/prototype` helpers (`toDotCase`, `toPathCase`, `toFlatCase`).
-- **Acronym support (`Case.acronym(...words)`)** — register custom acronyms (`"HTTP"`, `"API"`, `"OAuth"`, `"iOS"`, etc.) so `pascal`, `camel`, `capital`, `header`, `title`, `sentence`, `snake`, `kebab`, `constant`, and `of` preserve and split them cleanly. Resolves [#19](https://github.com/nbubna/Case/issues/19).
+- **Acronym support (`Case.acronym(...words)` + per-call `acronyms`)** — register custom acronyms globally or pass `acronyms` per call (e.g. `Case.pascal("http_client", ["HTTP"])`, `Case.of("HTTPClient", { acronyms: ["HTTP"] })`) so converters preserve and split them cleanly with cached compiled regexes. Resolves [#19](https://github.com/nbubna/Case/issues/19).
 - **`Case.of()` options parameter** — pass `{ types?, prefer?, names?, abbreviations? }` to control candidate types or disambiguate single-word strings like `Case.of("Room", { prefer: ["pascal"] })`. Resolves [#52](https://github.com/nbubna/Case/issues/52).
 - **Opt-in `case/prototype` subpath** — replaces `toCase.js` / `Case.plus.js` as a typed ESM subpath (`import "case/prototype"`).
 - **`Case.type(name, fn)` now returns `fn`** in addition to attaching `Case[name]` and registering the type for `Case.of()`.

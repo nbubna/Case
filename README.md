@@ -136,17 +136,23 @@ Case.random("Hello!"); // e.g. 'hElLO!'
 
 ### Acronyms
 
-Register domain-specific acronyms with `Case.acronym(...words)` so converters preserve their canonical casing across `pascal`, `camel`, `capital`, `header`, `title`, `sentence`, and `of`:
+Pass per-call acronyms as a second argument (or via `Case.of(str, { acronyms })`), or register domain-specific acronyms globally with `Case.acronym(...words)`:
 
 ```js
+// Per-call (isolated, overrides global acronyms; pass [] to opt out)
+Case.pascal("http_client", ["HTTP"]);              // 'HTTPClient'
+Case.camel("get_oauth_token", ["OAuth"]);          // 'getOAuthToken'
+Case.of("HTTPClient", { acronyms: ["HTTP"] });     // 'pascal'
+
+// Or register globally across all converters
 Case.acronym("HTTP", "API", "OAuth", "iOS");
 
-Case.pascal("http_client"); // 'HTTPClient'
-Case.camel("http_client"); // 'httpClient'
-Case.camel("get_http_client"); // 'getHTTPClient'
-Case.capital("oauth_token"); // 'OAuth Token'
-Case.pascal("ios_app"); // 'iOSApp'
-Case.snake("HTTPAPI"); // 'http_api'
+Case.pascal("http_client");       // 'HTTPClient'
+Case.camel("http_client");        // 'httpClient'
+Case.camel("get_http_client");    // 'getHTTPClient'
+Case.capital("oauth_token");      // 'OAuth Token'
+Case.pascal("ios_app");           // 'iOSApp'
+Case.snake("HTTPAPI");            // 'http_api'
 ```
 
 Registered acronyms live in `Case._.acronyms` (`Map<string, string>`), so you can remove individual entries or call `Case._.acronyms.clear()` to reset.

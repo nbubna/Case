@@ -27,6 +27,8 @@ export interface CaseOfOptions {
   names?: readonly string[] | null;
   /** Abbreviations that end with a period without ending a sentence. */
   abbreviations?: readonly string[];
+  /** Per-call acronyms to preserve (overrides globally registered `Case.acronym(...)`). */
+  acronyms?: readonly string[];
 }
 
 export interface CaseRegexps {
@@ -54,9 +56,15 @@ export interface CaseInternals {
   decap: (s: string) => string;
   deapostrophe: (s: string) => string;
   fill: (s: string, fill?: string | null, deapostrophe?: boolean) => string;
-  prep: (s: unknown, fill?: string | boolean | null, pascal?: boolean, upper?: boolean) => string;
+  prep: (
+    s: unknown,
+    fill?: string | boolean | null,
+    pascal?: boolean,
+    upper?: boolean,
+    acronyms?: readonly string[],
+  ) => string;
   relax: (match: string, before?: string, acronym?: string) => string;
-  applyAcronyms: (s: string) => string;
+  applyAcronyms: (s: string, acronyms?: readonly string[]) => string;
 }
 
 export interface CaseOfFn {
@@ -79,16 +87,16 @@ export interface CaseAPI {
   upper: (str: string, fill?: string | null, noApostrophes?: boolean) => string;
   lower: (str: string, fill?: string | null, noApostrophes?: boolean) => string;
   capital: (str: string, fill?: string | null, noApostrophes?: boolean) => string;
-  snake: (str: string) => string;
-  pascal: (str: string) => string;
-  camel: (str: string) => string;
-  kebab: (str: string) => string;
-  header: (str: string) => string;
-  constant: (str: string) => string;
-  dot: (str: string) => string;
-  path: (str: string) => string;
-  flat: (str: string) => string;
-  title: (str: string) => string;
+  snake: (str: string, acronyms?: readonly string[]) => string;
+  pascal: (str: string, acronyms?: readonly string[]) => string;
+  camel: (str: string, acronyms?: readonly string[]) => string;
+  kebab: (str: string, acronyms?: readonly string[]) => string;
+  header: (str: string, acronyms?: readonly string[]) => string;
+  constant: (str: string, acronyms?: readonly string[]) => string;
+  dot: (str: string, acronyms?: readonly string[]) => string;
+  path: (str: string, acronyms?: readonly string[]) => string;
+  flat: (str: string, acronyms?: readonly string[]) => string;
+  title: (str: string, acronyms?: readonly string[]) => string;
   sentence: (
     str: string,
     names?: readonly string[] | null,
