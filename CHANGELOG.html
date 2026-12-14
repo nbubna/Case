@@ -61,6 +61,7 @@
 
       <h3 id="added">Added</h3>
       <ul>
+        <li><strong>New built-in converters</strong> — <code>Case.dot</code> (<code>foo.bar</code>), <code>Case.path</code> (<code>foo/bar</code>), and <code>Case.flat</code> (<code>foobar</code>), with named exports, <code>Case.of()</code> support, and <code>case/prototype</code> helpers.</li>
         <li><strong>Acronym support (<code>Case.acronym(...words)</code>)</strong> — register custom acronyms (<code>"HTTP"</code>, <code>"API"</code>, <code>"OAuth"</code>, <code>"iOS"</code>, etc.) so converters preserve and split them cleanly. Resolves <a href="https://github.com/nbubna/Case/issues/19">#19</a>.</li>
         <li><strong><code>Case.of()</code> options parameter</strong> — pass <code>{ types?, prefer?, names?, abbreviations? }</code> to control candidate types or disambiguate single-word strings. Resolves <a href="https://github.com/nbubna/Case/issues/52">#52</a>.</li>
         <li><strong>Opt-in <code>case/prototype</code> subpath</strong> — replaces <code>toCase.js</code> / <code>Case.plus.js</code> as a typed ESM subpath.</li>

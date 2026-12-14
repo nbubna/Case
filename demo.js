@@ -17,6 +17,9 @@
         { fn: "kebab", value: "MyAwesomeComponentName" },
         { fn: "header", value: "x_forwarded_for" },
         { fn: "constant", value: "useHTTP2Protocol" },
+        { fn: "dot", value: "userAccountId" },
+        { fn: "path", value: "api_v2_user_settings" },
+        { fn: "flat", value: "my-package-name" },
       ],
     },
     {

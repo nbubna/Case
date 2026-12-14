@@ -132,6 +132,9 @@ Case.<span class="hljs-title function_">capital</span>(<span class="hljs-string"
           <tr><td><code>Case.kebab(str)</code></td><td><code>Case.kebab("Foo? Bar.")</code></td><td><code>'foo-bar'</code></td></tr>
           <tr><td><code>Case.header(str)</code></td><td><code>Case.header("fooBar=")</code></td><td><code>'Foo-Bar'</code></td></tr>
           <tr><td><code>Case.constant(str)</code></td><td><code>Case.constant("Foo-Bar")</code></td><td><code>'FOO_BAR'</code></td></tr>
+          <tr><td><code>Case.dot(str)</code></td><td><code>Case.dot("userAccountId")</code></td><td><code>'user.account.id'</code></td></tr>
+          <tr><td><code>Case.path(str)</code></td><td><code>Case.path("userAccountId")</code></td><td><code>'user/account/id'</code></td></tr>
+          <tr><td><code>Case.flat(str)</code></td><td><code>Case.flat("userAccountId")</code></td><td><code>'useraccountid'</code></td></tr>
         </tbody>
       </table>
 
@@ -189,11 +192,11 @@ Case.<span class="hljs-title function_">constant</span>(<span class="hljs-string
       <p>Registered acronyms live in <code>Case._.acronyms</code> (<code>Map&lt;string, string&gt;</code>), so you can delete individual entries or call <code>Case._.acronyms.clear()</code> to reset.</p>
 
       <h3 id="extending-case">Extending Case</h3>
-      <pre><code class="hljs language-js"><span class="hljs-keyword">const</span> bang = Case.<span class="hljs-title function_">type</span>(<span class="hljs-string">&quot;bang&quot;</span>, (s) =&gt; <span class="hljs-string">`<span class="hljs-subst">${Case.upper(s, <span class="hljs-string">&quot;!&quot;</span>)}</span>!`</span>);
+      <pre><code class="hljs language-js"><span class="hljs-keyword">const</span> pascalSnake = Case.<span class="hljs-title function_">type</span>(<span class="hljs-string">&quot;pascalSnake&quot;</span>, (s) =&gt; Case.<span class="hljs-title function_">capital</span>(s, <span class="hljs-string">&quot;_&quot;</span>, <span class="hljs-literal">true</span>));
 
-<span class="hljs-title function_">bang</span>(<span class="hljs-string">&quot;bang&quot;</span>);            <span class="hljs-comment">// &#39;BANG!&#39;</span>
-Case.<span class="hljs-title function_">bang</span>(<span class="hljs-string">&quot;bang&quot;</span>);       <span class="hljs-comment">// &#39;BANG!&#39;</span>
-Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;TEST!THIS!&quot;</span>);   <span class="hljs-comment">// &#39;bang&#39;</span></code></pre>
+<span class="hljs-title function_">pascalSnake</span>(<span class="hljs-string">&quot;foo bar&quot;</span>);         <span class="hljs-comment">// &#39;Foo_Bar&#39;</span>
+Case.<span class="hljs-title function_">pascalSnake</span>(<span class="hljs-string">&quot;foo bar&quot;</span>);    <span class="hljs-comment">// &#39;Foo_Bar&#39;</span>
+Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;Foo_Bar&quot;</span>);             <span class="hljs-comment">// &#39;pascalSnake&#39;</span></code></pre>
       <p><code>Case.type(name, fn)</code> registers a custom converter for <code>Case.of()</code>, attaches it to the <code>Case</code> object (<code>Case[name]</code>), and returns <code>fn</code>.</p>
 
       <h3 id="prototype">Optional <code>String.prototype</code> Helpers (<code>case/prototype</code>)</h3>
@@ -217,7 +220,7 @@ Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quo
 <span class="hljs-comment">// Augment CaseAPI if you attach custom types to the Case object:</span>
 <span class="hljs-keyword">declare</span> <span class="hljs-keyword">module</span> <span class="hljs-string">&quot;case&quot;</span> {
   <span class="hljs-keyword">interface</span> <span class="hljs-title class_">CaseAPI</span> {
-    <span class="hljs-title function_">bang</span>(<span class="hljs-attr">str</span>: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">string</span>;
+    <span class="hljs-title function_">pascalSnake</span>(<span class="hljs-attr">str</span>: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">string</span>;
   }
 }</code></pre>
 
