@@ -86,8 +86,9 @@
 
       <h2 id="improvements">Behavioral improvements to note</h2>
       <ul>
+        <li><strong>New built-in converters</strong>: Added <code>Case.dot</code> (<code>foo.bar</code>), <code>Case.path</code> (<code>foo/bar</code>), and <code>Case.flat</code> (<code>foobar</code>) with named exports, <code>Case.of()</code> support, and <code>case/prototype</code> helpers.</li>
         <li><strong>Acronym + digit splitting</strong>: <code>Case.constant("useHTTP2")</code> now returns <code>"USE_HTTP2"</code> (was <code>"USE_HTT_P2"</code>), and <code>Case.snake("HTTPServer")</code> returns <code>"http_server"</code> (was <code>"httpserver"</code>).</li>
-        <li><strong>Acronym registration</strong>: Call <code>Case.acronym("HTTP", "API", "OAuth")</code> to preserve domain acronyms across converters. No acronyms are registered by default.</li>
+        <li><strong>Acronym support</strong>: Pass per-call acronyms as a second argument (e.g. <code>Case.pascal("http_client", ["HTTP"])</code>, <code>Case.of("HTTPClient", { acronyms: ["HTTP"] })</code>) or register them globally with <code>Case.acronym("HTTP", "API", "OAuth")</code>. No acronyms are registered by default.</li>
         <li><strong><code>Case.of()</code> disambiguation</strong>: Default priorities are unchanged (<code>Case.of("Room")</code> still returns <code>"capital"</code>), and you can now pass <code>{ prefer: ["pascal"] }</code> or <code>{ types: ["camel", "pascal", "snake"] }</code> for ambiguous single-word strings.</li>
         <li><strong>Subtitle capitalization in <code>Case.title()</code></strong>: Small words like <code>A</code> and <code>The</code> stay capitalized after clause/subtitle punctuation and a space (e.g. <code>"The Lord of the Rings: A Tale of Two Towers"</code>).</li>
         <li><strong><code>Case.type(name, fn)</code></strong>: Still attaches <code>Case[name] = fn</code> and registers <code>name</code> for <code>Case.of()</code>, and now returns <code>fn</code> instead of <code>undefined</code>.</li>

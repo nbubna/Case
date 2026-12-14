@@ -126,15 +126,15 @@ Case.<span class="hljs-title function_">capital</span>(<span class="hljs-string"
           <tr><th>Function</th><th>Example</th><th>Result</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>Case.snake(str)</code></td><td><code>Case.snake("Foo bar!")</code></td><td><code>'foo_bar'</code></td></tr>
-          <tr><td><code>Case.pascal(str)</code></td><td><code>Case.pascal("foo.bar")</code></td><td><code>'FooBar'</code></td></tr>
-          <tr><td><code>Case.camel(str)</code></td><td><code>Case.camel("foo, bar")</code></td><td><code>'fooBar'</code></td></tr>
-          <tr><td><code>Case.kebab(str)</code></td><td><code>Case.kebab("Foo? Bar.")</code></td><td><code>'foo-bar'</code></td></tr>
-          <tr><td><code>Case.header(str)</code></td><td><code>Case.header("fooBar=")</code></td><td><code>'Foo-Bar'</code></td></tr>
-          <tr><td><code>Case.constant(str)</code></td><td><code>Case.constant("Foo-Bar")</code></td><td><code>'FOO_BAR'</code></td></tr>
-          <tr><td><code>Case.dot(str)</code></td><td><code>Case.dot("userAccountId")</code></td><td><code>'user.account.id'</code></td></tr>
-          <tr><td><code>Case.path(str)</code></td><td><code>Case.path("userAccountId")</code></td><td><code>'user/account/id'</code></td></tr>
-          <tr><td><code>Case.flat(str)</code></td><td><code>Case.flat("userAccountId")</code></td><td><code>'useraccountid'</code></td></tr>
+          <tr><td><code>Case.snake(str, acronyms?)</code></td><td><code>Case.snake("Foo bar!")</code></td><td><code>'foo_bar'</code></td></tr>
+          <tr><td><code>Case.pascal(str, acronyms?)</code></td><td><code>Case.pascal("foo.bar")</code></td><td><code>'FooBar'</code></td></tr>
+          <tr><td><code>Case.camel(str, acronyms?)</code></td><td><code>Case.camel("foo, bar")</code></td><td><code>'fooBar'</code></td></tr>
+          <tr><td><code>Case.kebab(str, acronyms?)</code></td><td><code>Case.kebab("Foo? Bar.")</code></td><td><code>'foo-bar'</code></td></tr>
+          <tr><td><code>Case.header(str, acronyms?)</code></td><td><code>Case.header("fooBar=")</code></td><td><code>'Foo-Bar'</code></td></tr>
+          <tr><td><code>Case.constant(str, acronyms?)</code></td><td><code>Case.constant("Foo-Bar")</code></td><td><code>'FOO_BAR'</code></td></tr>
+          <tr><td><code>Case.dot(str, acronyms?)</code></td><td><code>Case.dot("userAccountId")</code></td><td><code>'user.account.id'</code></td></tr>
+          <tr><td><code>Case.path(str, acronyms?)</code></td><td><code>Case.path("userAccountId")</code></td><td><code>'user/account/id'</code></td></tr>
+          <tr><td><code>Case.flat(str, acronyms?)</code></td><td><code>Case.flat("userAccountId")</code></td><td><code>'useraccountid'</code></td></tr>
         </tbody>
       </table>
 
@@ -144,7 +144,7 @@ Case.<span class="hljs-title function_">capital</span>(<span class="hljs-string"
           <tr><th>Function</th><th>Example</th><th>Result</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>Case.title(str)</code></td><td><code>Case.title("the lord of the rings: a tale of two towers")</code></td><td><code>'The Lord of the Rings: A Tale of Two Towers'</code></td></tr>
+          <tr><td><code>Case.title(str, acronyms?)</code></td><td><code>Case.title("the lord of the rings: a tale of two towers")</code></td><td><code>'The Lord of the Rings: A Tale of Two Towers'</code></td></tr>
           <tr><td><code>Case.sentence(str, names?, abbreviations?)</code></td><td><code>Case.sentence('"foo!" said bar', ["Bar"])</code></td><td><code>'"Foo!" said Bar'</code></td></tr>
           <tr><td></td><td><code>Case.sentence("the 12 oz. can", null, ["oz"])</code></td><td><code>'The 12 oz. can'</code></td></tr>
         </tbody>
