@@ -69,9 +69,11 @@ export function pascal(str: string): string {
   );
 }
 
+const titleBreak = /[:;?!.\-\u2013\u2014]\s+["'(]?$/;
+
 export function title(str: string): string {
   return capital(str).replace(_.re.improper, (small: string, _p: string, i: number, s: string) =>
-    i > 0 && i < s.lastIndexOf(" ") ? _.low.call(small) : small,
+    i > 0 && i < s.lastIndexOf(" ") && !titleBreak.test(s.slice(0, i)) ? _.low.call(small) : small,
   );
 }
 

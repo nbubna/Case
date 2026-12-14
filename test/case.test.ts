@@ -290,6 +290,21 @@ describe("Historical issues & edge cases", () => {
     expect(Case.title("and...")).toBe("And...");
   });
 
+  it("caps small words after subtitle/clause punctuation in title", () => {
+    expect(Case.title("the lord of the rings: a tale of two towers")).toBe(
+      "The Lord of the Rings: A Tale of Two Towers",
+    );
+    expect(Case.title("star wars: the empire strikes back")).toBe(
+      "Star Wars: The Empire Strikes Back",
+    );
+    expect(Case.title("part one - the awakening")).toBe("Part One - The Awakening");
+    expect(Case.title("hello! a new beginning")).toBe("Hello! A New Beginning");
+    expect(Case.title('he said: "a new hope"')).toBe('He Said: "A New Hope"');
+    // Commas and abbreviations do not trigger subtitle capitalization
+    expect(Case.title("lions, tigers, and bears")).toBe("Lions, Tigers, and Bears");
+    expect(Case.title("foo v. bar")).toBe("Foo v. Bar");
+  });
+
   it('#14 - Case.of("foo") -> "lower", not "snake"', () => {
     expect(Case.of("foo")).toBe("lower");
     expect(Case.of("foo_bar")).toBe("snake");
