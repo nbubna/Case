@@ -35,6 +35,18 @@ export function kebab(str: string): string {
   return lower(str, "-", true);
 }
 
+export function dot(str: string): string {
+  return lower(str, ".", true);
+}
+
+export function path(str: string): string {
+  return lower(str, "/", true);
+}
+
+export function flat(str: string): string {
+  return lower(str, "", true);
+}
+
 export function upper(str: string, fill?: string | null, noApostrophes?: boolean): string {
   return _.fill(_.up.call(_.prep(str, fill, false, true)), fill, noApostrophes);
 }
@@ -184,6 +196,9 @@ const Case: CaseAPI = {
   constant,
   camel,
   kebab,
+  dot,
+  path,
+  flat,
   upper,
   capital,
   header,
@@ -198,6 +213,9 @@ const builtInTypes: readonly [string, CaseConverter][] = [
   ["constant", constant],
   ["camel", camel],
   ["kebab", kebab],
+  ["dot", dot],
+  ["path", path],
+  ["flat", flat],
   ["upper", upper],
   ["capital", capital],
   ["header", header],

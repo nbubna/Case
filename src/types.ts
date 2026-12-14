@@ -4,6 +4,9 @@ export type BuiltInCaseType =
   | "constant"
   | "camel"
   | "kebab"
+  | "dot"
+  | "path"
+  | "flat"
   | "upper"
   | "capital"
   | "header"
@@ -82,6 +85,9 @@ export interface CaseAPI {
   kebab: (str: string) => string;
   header: (str: string) => string;
   constant: (str: string) => string;
+  dot: (str: string) => string;
+  path: (str: string) => string;
+  flat: (str: string) => string;
   title: (str: string) => string;
   sentence: (
     str: string,

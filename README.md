@@ -9,9 +9,9 @@ An extensible string utility for converting, identifying, and flipping string ca
 ## Highlights
 
 - **Convert cleanly between any cases** — each converter first "undoes" prior case manipulations before applying the target case.
-- **Built-in helpers for code & UI** — `upper`, `lower`, `capital`, `snake`, `pascal`, `camel`, `kebab`, `header`, `constant`, `title`, and `sentence`.
+- **Built-in helpers for code & UI** — `upper`, `lower`, `capital`, `snake`, `pascal`, `camel`, `kebab`, `header`, `constant`, `dot`, `path`, `flat`, `title`, and `sentence`.
 - **Identify, flip, and randomize** — detect string case with `Case.of()` (with priority/candidate options for ambiguous single words), reverse case with `Case.flip()`, or randomize with `Case.random()`.
-- **Acronyms & extensibility** — register domain acronyms (`Case.acronym("HTTP", "API", "OAuth")`) or custom case types (`Case.type("bang", fn)`).
+- **Acronyms & extensibility** — register domain acronyms (`Case.acronym("HTTP", "API", "OAuth")`) or custom case types (`Case.type("pascalSnake", fn)`).
 - **Zero dependencies, TypeScript-first & ESM** — tree-shakeable named exports, default `Case` export, bundled `.d.ts` declarations, and browser IIFE builds.
 
 ## Install
@@ -84,6 +84,9 @@ Each conversion function first "undoes" previous case manipulations before apply
 | `Case.kebab(str)`    | `Case.kebab("Foo? Bar.")`  | `'foo-bar'` |
 | `Case.header(str)`   | `Case.header("fooBar=")`   | `'Foo-Bar'` |
 | `Case.constant(str)` | `Case.constant("Foo-Bar")` | `'FOO_BAR'` |
+| `Case.dot(str)` | `Case.dot("userAccountId")` | `'user.account.id'` |
+| `Case.path(str)` | `Case.path("userAccountId")` | `'user/account/id'` |
+| `Case.flat(str)` | `Case.flat("userAccountId")` | `'useraccountid'` |
 
 ### UI Helpers
 
@@ -106,7 +109,7 @@ Case.lower("Don't keep 'em!", "/", true); // 'dont/keep/em'
 Case.capital("'ello, world.", null, true); // 'Ello, World.'
 ```
 
-`Case.upper`, `Case.lower`, and `Case.capital` accept an optional `fill` string that replaces non-alphanumeric separator characters, and an optional `noApostrophes` boolean indicating whether apostrophes should be stripped (`true`) or preserved (`false`). Programmatic case helpers (`snake`, `kebab`, `pascal`, `camel`, `constant`, `header`) strip apostrophes automatically, while user-facing helpers (`title`, `sentence`) keep them.
+`Case.upper`, `Case.lower`, and `Case.capital` accept an optional `fill` string that replaces non-alphanumeric separator characters, and an optional `noApostrophes` boolean indicating whether apostrophes should be stripped (`true`) or preserved (`false`). Programmatic case helpers (`snake`, `kebab`, `pascal`, `camel`, `constant`, `header`, `dot`, `path`, `flat`) strip apostrophes automatically, while user-facing helpers (`title`, `sentence`) keep them.
 
 ### Utilities
 
@@ -151,11 +154,11 @@ Registered acronyms live in `Case._.acronyms` (`Map<string, string>`), so you ca
 ### Extending Case
 
 ```js
-const bang = Case.type("bang", (s) => `${Case.upper(s, "!")}!`);
+const pascalSnake = Case.type("pascalSnake", (s) => Case.capital(s, "_", true));
 
-bang("bang"); // 'BANG!'
-Case.bang("bang"); // 'BANG!'
-Case.of("TEST!THIS!"); // 'bang'
+pascalSnake("foo bar");         // 'Foo_Bar'
+Case.pascalSnake("foo bar");    // 'Foo_Bar'
+Case.of("Foo_Bar");             // 'pascalSnake'
 ```
 
 `Case.type(name, fn)` registers a custom converter for `Case.of()`, attaches it to the `Case` object (`Case[name]`), and returns `fn`.
@@ -188,12 +191,12 @@ const kind = of("Room", opts); // CaseType | undefined
 // Augment CaseAPI if you attach custom types to the Case object:
 declare module "case" {
   interface CaseAPI {
-    bang(str: string): string;
+    pascalSnake(str: string): string;
   }
 }
 
-type("bang", (s) => `${Case.upper(s, "!")}!`);
-Case.bang("hello"); // typed as string
+type("pascalSnake", (s) => Case.capital(s, "_", true));
+Case.pascalSnake("hello world"); // typed as string
 ```
 
 ## Release History & Migration

@@ -11,6 +11,9 @@ declare global {
     toKebabCase(): string;
     toHeaderCase(): string;
     toConstantCase(): string;
+    toDotCase(): string;
+    toPathCase(): string;
+    toFlatCase(): string;
     toTitleCase(): string;
     toSentenceCase(names?: readonly string[] | null, abbreviations?: readonly string[]): string;
   }

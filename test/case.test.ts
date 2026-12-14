@@ -5,12 +5,15 @@ import Case, {
   camel,
   capital,
   constant,
+  dot,
+  flat,
   flip,
   header,
   kebab,
   lower,
   of,
   pascal,
+  path,
   random,
   sentence,
   snake,
@@ -20,11 +23,13 @@ import Case, {
 } from "../src/case";
 import type { BuiltInCaseType } from "../src/case";
 
-const types: Record<BuiltInCaseType, string> = {
+const types: Record<Exclude<BuiltInCaseType, "flat">, string> = {
   camel: "thisIsNiceAndTidyNathan",
   pascal: "ThisIsNiceAndTidyNathan",
   snake: "this_is_nice_and_tidy_nathan",
   kebab: "this-is-nice-and-tidy-nathan",
+  dot: "this.is.nice.and.tidy.nathan",
+  path: "this/is/nice/and/tidy/nathan",
   upper: "THIS IS NICE AND TIDY, NATHAN.",
   lower: "this is nice and tidy, nathan.",
   header: "This-Is-Nice-And-Tidy-Nathan",
@@ -52,7 +57,7 @@ afterEach(() => {
 });
 
 describe("Case conversion matrix", () => {
-  const names = Object.keys(types) as BuiltInCaseType[];
+  const names = Object.keys(types) as Exclude<BuiltInCaseType, "flat">[];
   for (const a of names) {
     for (const b of names) {
       it(`${a} to ${b}`, () => {
@@ -63,11 +68,14 @@ describe("Case conversion matrix", () => {
         expect(direct).toBe(expected);
       });
     }
+    it(`${a} to flat`, () => {
+      expect(Case.flat(types[a])).toBe("thisisniceandtidynathan");
+    });
   }
 });
 
 describe("Case identification (Case.of)", () => {
-  const names = Object.keys(types) as BuiltInCaseType[];
+  const names = Object.keys(types) as Exclude<BuiltInCaseType, "flat">[];
   for (const c of names) {
     it(`identifies ${c}`, () => {
       const actual = c === "sentence" ? Case.of(types[c], properNames) : Case.of(types[c]);
@@ -83,6 +91,9 @@ describe("Case identification (Case.of)", () => {
   it("preserves default Case.of priorities", () => {
     expect(Case.of("foo")).toBe("lower");
     expect(Case.of("foo_bar")).toBe("snake");
+    expect(Case.of("foo.bar")).toBe("dot");
+    expect(Case.of("foo/bar")).toBe("path");
+    expect(Case.of("foobar", { prefer: ["flat"] })).toBe("flat");
     expect(Case.of("Bread")).toBe("capital");
     expect(Case.of("Content-Type")).toBe("header");
   });
@@ -122,6 +133,9 @@ describe("Named exports", () => {
     expect(pascal).toBe(Case.pascal);
     expect(camel).toBe(Case.camel);
     expect(kebab).toBe(Case.kebab);
+    expect(dot).toBe(Case.dot);
+    expect(path).toBe(Case.path);
+    expect(flat).toBe(Case.flat);
     expect(header).toBe(Case.header);
     expect(constant).toBe(Case.constant);
     expect(title).toBe(Case.title);
