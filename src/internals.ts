@@ -63,6 +63,7 @@ const compileAcronyms = (entries: ReadonlyMap<string, string>): AcronymTable | n
 };
 
 let globalCache: AcronymTable | null | undefined;
+let activeOverride: AcronymTable | null | undefined;
 
 class AcronymMap extends Map<string, string> {
   override set(key: string, value: string): this {
@@ -81,23 +82,37 @@ class AcronymMap extends Map<string, string> {
 
 const acronyms: Map<string, string> = new AcronymMap();
 
-const resolveAcronyms = (override?: readonly string[]): AcronymTable | null => {
-  if (override !== undefined) {
-    if (override.length === 0) {
-      return null;
-    }
+const resolveAcronyms = (): AcronymTable | null => {
+  if (activeOverride !== undefined) {
+    return activeOverride;
+  }
+  if (globalCache === undefined) {
+    globalCache = compileAcronyms(acronyms);
+  }
+  return globalCache;
+};
+
+const withAcronyms = <T>(override: readonly string[] | undefined, fn: () => T): T => {
+  if (override === undefined) {
+    return fn();
+  }
+  const prev = activeOverride;
+  if (override.length === 0) {
+    activeOverride = null;
+  } else {
     const local = new Map<string, string>();
     for (const word of override) {
       if (word) {
         local.set(_.low.call(word), word);
       }
     }
-    return compileAcronyms(local);
+    activeOverride = compileAcronyms(local);
   }
-  if (globalCache === undefined) {
-    globalCache = compileAcronyms(acronyms);
+  try {
+    return fn();
+  } finally {
+    activeOverride = prev;
   }
-  return globalCache;
 };
 
 const splitExactAcronyms = (s: string, table: AcronymTable): string => {
@@ -166,16 +181,10 @@ export const _: CaseInternals = {
     }
     return s;
   },
-  prep(
-    s: unknown,
-    fill?: string | boolean | null,
-    pascal?: boolean,
-    upper?: boolean,
-    overrideAcronyms?: readonly string[],
-  ): string {
+  prep(s: unknown, fill?: string | boolean | null, pascal?: boolean, upper?: boolean): string {
     // oxlint-disable-next-line typescript/no-base-to-string
     let str = s === null || s === undefined ? "" : String(s);
-    const table = resolveAcronyms(overrideAcronyms);
+    const table = resolveAcronyms();
     if (
       table &&
       !pascal &&
@@ -201,8 +210,8 @@ export const _: CaseInternals = {
   relax(_m: string, before?: string, acronym?: string): string {
     return `${before || acronym} `;
   },
-  applyAcronyms(s: string, overrideAcronyms?: readonly string[]): string {
-    const table = resolveAcronyms(overrideAcronyms);
+  applyAcronyms(s: string): string {
+    const table = resolveAcronyms();
     if (!table) {
       return s;
     }
@@ -213,4 +222,4 @@ export const _: CaseInternals = {
   },
 };
 
-export { baseLowerCaseRe, escapeRegExp, leadingAcronymRe, resolveAcronyms, wordRe };
+export { baseLowerCaseRe, escapeRegExp, leadingAcronymRe, resolveAcronyms, withAcronyms, wordRe };

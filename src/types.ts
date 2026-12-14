@@ -56,15 +56,9 @@ export interface CaseInternals {
   decap: (s: string) => string;
   deapostrophe: (s: string) => string;
   fill: (s: string, fill?: string | null, deapostrophe?: boolean) => string;
-  prep: (
-    s: unknown,
-    fill?: string | boolean | null,
-    pascal?: boolean,
-    upper?: boolean,
-    acronyms?: readonly string[],
-  ) => string;
+  prep: (s: unknown, fill?: string | boolean | null, pascal?: boolean, upper?: boolean) => string;
   relax: (match: string, before?: string, acronym?: string) => string;
-  applyAcronyms: (s: string, acronyms?: readonly string[]) => string;
+  applyAcronyms: (s: string) => string;
 }
 
 export interface CaseOfFn {
