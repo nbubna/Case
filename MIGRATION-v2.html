@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migrating to 2.x · Case 2.0.0-rc1</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="stylesheets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Case <span class="brand-version">v2.0.0-rc1</span></a>
+      <nav aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="MIGRATION-v2.html" aria-current="page">Migrating to 2.x</a>
+        <a href="CHANGELOG.html">Changelog</a>
+      </nav>
+      <div class="ext-links">
+        <a href="https://www.npmjs.com/package/case">npm</a>
+        <a href="https://github.com/nbubna/Case">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="On this page">
+      <ul>
+        <li><a href="#checklist">Checklist</a></li>
+        <li><a href="#trying-rc">Trying the RC</a></li>
+        <li><a href="#imports">Imports</a></li>
+        <li><a href="#what-changed">What Changed</a></li>
+        <li><a href="#improvements">Behavioral Improvements</a></li>
+        <li><a href="#verify">Verify Your Upgrade</a></li>
+        <li><a href="#need-1x">Need 1.x?</a></li>
+      </ul>
+    </aside>
+    <main id="content">
+      <h1>Migrating from Case 1.x to 2.0.0</h1>
+      <p>Case <strong>2.0.0</strong> is a native TypeScript rewrite with first-class types, ESM-only distribution, acronym support, and <code>Case.of()</code> disambiguation options. The core conversion API is unchanged. See the <a href="CHANGELOG.html">Changelog</a> for the full list of additions and fixes.</p>
+
+      <h2 id="checklist">Checklist</h2>
+      <ul>
+        <li>Run on <strong>Node.js ≥ 22.12.0</strong> (earlier Node versions are no longer supported).</li>
+        <li>Use ESM imports: <code>import Case from "case"</code> or named imports <code>import { camel, snake } from "case"</code>. From CommonJS, use <code>require("case").default</code> or destructure named exports (<code>const { camel } = require("case")</code>).</li>
+        <li>Replace any <code>Case.squish(...)</code> calls with <code>Case.pascal(...)</code>.</li>
+        <li>If you used <code>dist/Case.plus.js</code> or <code>src/toCase.js</code> for <code>String.prototype</code> methods, switch to <code>import "case/prototype"</code>.</li>
+        <li>Update TypeScript code that assumed <code>Case.of()</code> always returned <code>string</code> — it now accurately returns <code>CaseType | undefined</code>.</li>
+      </ul>
+
+      <h2 id="trying-rc">Trying the release candidates</h2>
+      <p>Release candidates are published under the <code>next</code> dist-tag, so <code>npm install case</code> keeps installing 1.x until 2.0.0 is final:</p>
+      <pre><code class="hljs language-sh">npm install case@next</code></pre>
+
+      <h2 id="imports">Imports</h2>
+      <table>
+        <thead>
+          <tr><th>Use case</th><th>2.0.0</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ESM / bundler (default)</td><td><code>import Case from "case"</code></td></tr>
+          <tr><td>ESM / bundler (named, tree-shakeable)</td><td><code>import { camel, snake, of } from "case"</code></td></tr>
+          <tr><td>TypeScript types</td><td>Shipped automatically via <code>dist/index.d.ts</code> and <code>dist/prototype.d.ts</code></td></tr>
+          <tr><td><code>String.prototype</code> helpers</td><td><code>import "case/prototype"</code></td></tr>
+          <tr><td>Node CommonJS</td><td><code>const Case = require("case").default</code> or <code>const { camel } = require("case")</code></td></tr>
+          <tr><td>Browser <code>&lt;script&gt;</code></td><td><code>dist/Case.min.js</code> → <code>window.Case</code></td></tr>
+          <tr><td>CDN</td><td><code>dist/Case.min.js</code> on jsDelivr / unpkg (same URLs as 1.x)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="what-changed">What changed</h2>
+      <table>
+        <thead>
+          <tr><th>Area</th><th>1.x</th><th>2.0.0</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Distribution</td><td>UMD/CJS (<code>dist/Case.js</code>)</td><td><strong>ESM</strong> (<code>dist/Case.mjs</code>) + browser IIFE (<code>dist/Case.js</code>, <code>dist/Case.min.js</code>)</td></tr>
+          <tr><td>Entry</td><td><code>main: "dist/Case.js"</code></td><td><code>main</code> / <code>module</code> → <code>"./dist/Case.mjs"</code></td></tr>
+          <tr><td>Types</td><td>Root <code>case.d.ts</code></td><td><code>./dist/index.d.ts</code> (rolled up) + <code>./dist/prototype.d.ts</code></td></tr>
+          <tr><td><code>String.prototype</code> helpers</td><td><code>dist/Case.plus.js</code> / <code>src/toCase.js</code></td><td>Opt-in ESM subpath <code>case/prototype</code></td></tr>
+          <tr><td>Deprecated <code>Case.squish</code></td><td>Alias for <code>Case.pascal</code></td><td>Removed (use <code>Case.pascal</code>)</td></tr>
+          <tr><td>License</td><td><code>(MIT OR GPL-3.0-or-later)</code> in <code>package.json</code>, <code>MIT</code> in <code>LICENSE</code></td><td><code>MIT</code> everywhere</td></tr>
+          <tr><td>Node.js</td><td><code>&gt;= 0.8.0</code></td><td><code>&gt;= 22.12.0</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="improvements">Behavioral improvements to note</h2>
+      <ul>
+        <li><strong>Acronym + digit splitting</strong>: <code>Case.constant("useHTTP2")</code> now returns <code>"USE_HTTP2"</code> (was <code>"USE_HTT_P2"</code>), and <code>Case.snake("HTTPServer")</code> returns <code>"http_server"</code> (was <code>"httpserver"</code>).</li>
+        <li><strong>Acronym registration</strong>: Call <code>Case.acronym("HTTP", "API", "OAuth")</code> to preserve domain acronyms across converters. No acronyms are registered by default.</li>
+        <li><strong><code>Case.of()</code> disambiguation</strong>: Default priorities are unchanged (<code>Case.of("Room")</code> still returns <code>"capital"</code>), and you can now pass <code>{ prefer: ["pascal"] }</code> or <code>{ types: ["camel", "pascal", "snake"] }</code> for ambiguous single-word strings.</li>
+        <li><strong>Subtitle capitalization in <code>Case.title()</code></strong>: Small words like <code>A</code> and <code>The</code> stay capitalized after clause/subtitle punctuation and a space (e.g. <code>"The Lord of the Rings: A Tale of Two Towers"</code>).</li>
+        <li><strong><code>Case.type(name, fn)</code></strong>: Still attaches <code>Case[name] = fn</code> and registers <code>name</code> for <code>Case.of()</code>, and now returns <code>fn</code> instead of <code>undefined</code>.</li>
+      </ul>
+
+      <h2 id="verify">Verify your upgrade</h2>
+      <ol>
+        <li>Install <code>case@next</code> (or <code>case@2</code>) and run your test suite.</li>
+        <li>If you use CommonJS, confirm you access <code>.default</code> or named exports.</li>
+        <li>Replace any <code>Case.squish</code> or <code>Case.plus</code> references.</li>
+      </ol>
+
+      <h2 id="need-1x">Need 1.x?</h2>
+      <p>Stay on <strong>1.6.3</strong> if you need a bare <code>require("case")</code> returning the <code>Case</code> object directly without <code>.default</code>, need <code>dist/Case.plus.js</code>, or cannot move to Node.js 22.12 or later.</p>
+    </main>
+  </div>
+  <footer>
+    <span>Case 2.0.0-rc1 · MIT license · Copyright © Nathan Bubna</span>
+    <span><a href="https://github.com/nbubna/Case">GitHub</a> · <a href="https://www.npmjs.com/package/case">npm</a></span>
+  </footer>
+  <script src="toc.js"></script>
+</body>
+</html>

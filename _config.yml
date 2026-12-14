@@ -1,8 +1,0 @@
-title: Case
-description: "String case utility: convert, identify, flip, extend"
-google_analytics:
-show_downloads: false
-theme: jekyll-theme-tactile
-
-gems:
-  - jekyll-mentions

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview · Case 2.0.0-rc1</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="stylesheets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Case <span class="brand-version">v2.0.0-rc1</span></a>
+      <nav aria-label="Primary">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="MIGRATION-v2.html">Migrating to 2.x</a>
+        <a href="CHANGELOG.html">Changelog</a>
+      </nav>
+      <div class="ext-links">
+        <a href="https://www.npmjs.com/package/case">npm</a>
+        <a href="https://github.com/nbubna/Case">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="On this page">
+      <ul>
+        <li><a href="#try-it">Try It</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#quick-start">Quick Start</a></li>
+        <li class="toc-group">
+          <div class="toc-row">
+            <a href="#api-reference">API Reference</a>
+            <button class="toc-toggle" type="button" aria-expanded="false" aria-label="Toggle API Reference subsections">&#9656;</button>
+          </div>
+          <ul class="toc-sub">
+            <li><a href="#foundations">Foundations</a></li>
+            <li><a href="#code-helpers">Code Helpers</a></li>
+            <li><a href="#ui-helpers">UI Helpers</a></li>
+            <li><a href="#custom-casing">Custom Casing</a></li>
+            <li><a href="#utilities">Utilities</a></li>
+            <li><a href="#acronyms">Acronyms</a></li>
+            <li><a href="#extending-case">Extending Case</a></li>
+            <li><a href="#prototype">String.prototype</a></li>
+          </ul>
+        </li>
+        <li><a href="#typescript">TypeScript</a></li>
+        <li><a href="#release-history">Release History</a></li>
+        <li><a href="#license">License</a></li>
+      </ul>
+    </aside>
+    <main id="content">
+      <h1>Case</h1>
+      <p>An extensible string utility for converting, identifying, and flipping string case.</p>
+      <div class="badges">
+        <a href="https://github.com/nbubna/Case/actions/workflows/ci.yml"><img src="https://github.com/nbubna/Case/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+        <a href="https://www.npmjs.com/package/case"><img src="https://img.shields.io/npm/v/case.svg" alt="npm version"></a>
+        <a href="https://www.npmjs.com/package/case"><img src="https://img.shields.io/npm/dm/case.svg" alt="npm downloads"></a>
+      </div>
+
+      <blockquote>
+        <p><strong>ESM only · Node ≥ 22.12.0</strong> — <code>import Case from "case"</code> or <code>import { camel, snake } from "case"</code>. Upgrading from 1.x? See <a href="MIGRATION-v2.html">Migrating to 2.x</a> and the <a href="CHANGELOG.html">Changelog</a>.</p>
+      </blockquote>
+
+      <h2 id="try-it">Try It</h2>
+      <div id="case-demo"></div>
+
+      <h2 id="install">Install</h2>
+      <pre><code class="hljs language-sh">npm install <span class="hljs-keyword">case</span>
+<span class="hljs-comment"># or try the 2.0.0 release candidate:</span>
+npm install case@next</code></pre>
+
+      <details>
+        <summary>Other delivery options (CDN / script tag, CommonJS, NuGet)</summary>
+        <ul>
+          <li><strong>CDN / <code>&lt;script&gt;</code> tag</strong> (attaches <code>window.Case</code>):
+            <pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- jsDelivr --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.jsdelivr.net/npm/case/dist/Case.min.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-comment">&lt;!-- or unpkg --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://unpkg.com/case/dist/Case.min.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre>
+            Unminified build is also available at <code>dist/Case.js</code>.
+          </li>
+          <li><strong>Node CommonJS</strong> (Node ≥ 22.12.0 via <code>require(esm)</code>):
+            <pre><code class="hljs language-js"><span class="hljs-keyword">const</span> Case = <span class="hljs-built_in">require</span>(<span class="hljs-string">&quot;case&quot;</span>).<span class="hljs-property">default</span>;
+<span class="hljs-comment">// or destructure named exports directly:</span>
+<span class="hljs-keyword">const</span> { camel, snake } = <span class="hljs-built_in">require</span>(<span class="hljs-string">&quot;case&quot;</span>);</code></pre>
+          </li>
+          <li><strong>NuGet</strong>:
+            <pre><code class="hljs language-powershell"><span class="hljs-built_in">Install-Package</span> Case</code></pre>
+            Package page: <a href="https://www.nuget.org/packages/Case/">nuget.org/packages/Case</a>
+          </li>
+        </ul>
+      </details>
+
+      <h2 id="quick-start">Quick Start</h2>
+      <pre><code class="hljs language-js"><span class="hljs-keyword">import</span> Case, { camel, snake, title, of } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;case&quot;</span>;
+
+Case.<span class="hljs-title function_">upper</span>(<span class="hljs-string">&quot;foo_bar&quot;</span>);     <span class="hljs-comment">// &#39;FOO BAR&#39;</span>
+Case.<span class="hljs-title function_">lower</span>(<span class="hljs-string">&quot;fooBar&quot;</span>);      <span class="hljs-comment">// &#39;foo bar&#39;</span>
+Case.<span class="hljs-title function_">capital</span>(<span class="hljs-string">&quot;foo_v_bar&quot;</span>); <span class="hljs-comment">// &#39;Foo V Bar&#39;</span>
+
+<span class="hljs-title function_">snake</span>(<span class="hljs-string">&quot;Foo bar!&quot;</span>);         <span class="hljs-comment">// &#39;foo_bar&#39;</span>
+<span class="hljs-title function_">camel</span>(<span class="hljs-string">&quot;foo, bar&quot;</span>);         <span class="hljs-comment">// &#39;fooBar&#39;</span>
+<span class="hljs-title function_">title</span>(<span class="hljs-string">&quot;foo v. bar&quot;</span>);       <span class="hljs-comment">// &#39;Foo v. Bar&#39;</span>
+<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;foo_bar&quot;</span>);             <span class="hljs-comment">// &#39;snake&#39;</span></code></pre>
+
+      <h2 id="api-reference">API Reference</h2>
+      <p>Each conversion function first "undoes" previous case manipulations before applying the desired case.</p>
+
+      <h3 id="foundations">Foundations</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Example</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Case.upper(str, fill?, noApostrophes?)</code></td><td><code>Case.upper("foo_bar")</code></td><td><code>'FOO BAR'</code></td></tr>
+          <tr><td><code>Case.lower(str, fill?, noApostrophes?)</code></td><td><code>Case.lower("fooBar")</code></td><td><code>'foo bar'</code></td></tr>
+          <tr><td><code>Case.capital(str, fill?, noApostrophes?)</code></td><td><code>Case.capital("foo_v_bar")</code></td><td><code>'Foo V Bar'</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="code-helpers">Code Helpers</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Example</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Case.snake(str)</code></td><td><code>Case.snake("Foo bar!")</code></td><td><code>'foo_bar'</code></td></tr>
+          <tr><td><code>Case.pascal(str)</code></td><td><code>Case.pascal("foo.bar")</code></td><td><code>'FooBar'</code></td></tr>
+          <tr><td><code>Case.camel(str)</code></td><td><code>Case.camel("foo, bar")</code></td><td><code>'fooBar'</code></td></tr>
+          <tr><td><code>Case.kebab(str)</code></td><td><code>Case.kebab("Foo? Bar.")</code></td><td><code>'foo-bar'</code></td></tr>
+          <tr><td><code>Case.header(str)</code></td><td><code>Case.header("fooBar=")</code></td><td><code>'Foo-Bar'</code></td></tr>
+          <tr><td><code>Case.constant(str)</code></td><td><code>Case.constant("Foo-Bar")</code></td><td><code>'FOO_BAR'</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="ui-helpers">UI Helpers</h3>
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Example</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Case.title(str)</code></td><td><code>Case.title("the lord of the rings: a tale of two towers")</code></td><td><code>'The Lord of the Rings: A Tale of Two Towers'</code></td></tr>
+          <tr><td><code>Case.sentence(str, names?, abbreviations?)</code></td><td><code>Case.sentence('"foo!" said bar', ["Bar"])</code></td><td><code>'"Foo!" said Bar'</code></td></tr>
+          <tr><td></td><td><code>Case.sentence("the 12 oz. can", null, ["oz"])</code></td><td><code>'The 12 oz. can'</code></td></tr>
+        </tbody>
+      </table>
+      <p><code>Case.sentence(str, names, abbreviations)</code> accepts an array of proper names that should be capitalized regardless of location in the sentence, plus an optional list of abbreviations (words that end in a period without ending a sentence).</p>
+
+      <h3 id="custom-casing">Custom Casing</h3>
+      <pre><code class="hljs language-js">Case.<span class="hljs-title function_">lower</span>(<span class="hljs-string">&quot;FOO-BAR&quot;</span>, <span class="hljs-string">&quot;.&quot;</span>);                 <span class="hljs-comment">// &#39;foo.bar&#39;</span>
+Case.<span class="hljs-title function_">upper</span>(<span class="hljs-string">&quot;Foo? Bar.&quot;</span>, <span class="hljs-string">&quot;__&quot;</span>);              <span class="hljs-comment">// &#39;FOO__BAR&#39;</span>
+Case.<span class="hljs-title function_">capital</span>(<span class="hljs-string">&quot;fooBar&quot;</span>, <span class="hljs-string">&quot; + &quot;</span>);              <span class="hljs-comment">// &#39;Foo + Bar&#39;</span>
+
+Case.<span class="hljs-title function_">lower</span>(<span class="hljs-string">&quot;Don&#39;t keep &#39;em!&quot;</span>, <span class="hljs-string">&quot;/&quot;</span>, <span class="hljs-literal">true</span>);   <span class="hljs-comment">// &#39;dont/keep/em&#39;</span>
+Case.<span class="hljs-title function_">capital</span>(<span class="hljs-string">&quot;&#39;ello, world.&quot;</span>, <span class="hljs-literal">null</span>, <span class="hljs-literal">true</span>);  <span class="hljs-comment">// &#39;Ello, World.&#39;</span></code></pre>
+      <p><code>Case.upper</code>, <code>Case.lower</code>, and <code>Case.capital</code> accept an optional <code>fill</code> string that replaces non-alphanumeric separator characters, and an optional <code>noApostrophes</code> boolean indicating whether apostrophes should be stripped (<code>true</code>) or preserved (<code>false</code>). Programmatic helpers strip apostrophes automatically, while user-facing helpers (<code>title</code>, <code>sentence</code>) keep them.</p>
+
+      <h3 id="utilities">Utilities</h3>
+      <pre><code class="hljs language-js">Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;foo&quot;</span>);                                       <span class="hljs-comment">// &#39;lower&#39;</span>
+Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;foo_bar&quot;</span>);                                   <span class="hljs-comment">// &#39;snake&#39;</span>
+Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;Foo v Bar&quot;</span>);                                 <span class="hljs-comment">// &#39;title&#39;</span>
+Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;foo_ Bar&quot;</span>);                                  <span class="hljs-comment">// undefined</span>
+
+Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;Hello there, Bob!&quot;</span>, [<span class="hljs-string">&quot;Bob&quot;</span>]);                <span class="hljs-comment">// &#39;sentence&#39;</span>
+Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;Room&quot;</span>);                                      <span class="hljs-comment">// &#39;capital&#39;</span>
+Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;Room&quot;</span>, { <span class="hljs-attr">prefer</span>: [<span class="hljs-string">&quot;pascal&quot;</span>] });              <span class="hljs-comment">// &#39;pascal&#39;</span>
+Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;Room&quot;</span>, { <span class="hljs-attr">types</span>: [<span class="hljs-string">&quot;camel&quot;</span>, <span class="hljs-string">&quot;pascal&quot;</span>, <span class="hljs-string">&quot;snake&quot;</span>] }); <span class="hljs-comment">// &#39;pascal&#39;</span>
+
+Case.<span class="hljs-title function_">flip</span>(<span class="hljs-string">&quot;FlipMe&quot;</span>);                                  <span class="hljs-comment">// &#39;fLIPmE&#39;</span>
+Case.<span class="hljs-title function_">random</span>(<span class="hljs-string">&quot;Hello!&quot;</span>);                                <span class="hljs-comment">// e.g. &#39;hElLO!&#39;</span></code></pre>
+      <ul>
+        <li><code>Case.of(str[, options])</code> — identifies the case of a string, returning <code>undefined</code> if it does not match a known type. Pass <code>{ types?, prefer?, names?, abbreviations? }</code> to restrict candidate types or override priority for ambiguous single-word strings.</li>
+        <li><code>Case.flip(str)</code> — reverses the case of letters with no other changes.</li>
+        <li><code>Case.random(str)</code> — randomizes the case of letters with no other changes.</li>
+      </ul>
+
+      <h3 id="acronyms">Acronyms</h3>
+      <p>Register domain-specific acronyms with <code>Case.acronym(...words)</code> so converters preserve their canonical casing across <code>pascal</code>, <code>camel</code>, <code>capital</code>, <code>header</code>, <code>title</code>, <code>sentence</code>, and <code>of</code>:</p>
+      <pre><code class="hljs language-js">Case.<span class="hljs-title function_">acronym</span>(<span class="hljs-string">&quot;HTTP&quot;</span>, <span class="hljs-string">&quot;API&quot;</span>, <span class="hljs-string">&quot;OAuth&quot;</span>, <span class="hljs-string">&quot;iOS&quot;</span>);
+
+Case.<span class="hljs-title function_">pascal</span>(<span class="hljs-string">&quot;http_client&quot;</span>);      <span class="hljs-comment">// &#39;HTTPClient&#39;</span>
+Case.<span class="hljs-title function_">camel</span>(<span class="hljs-string">&quot;http_client&quot;</span>);       <span class="hljs-comment">// &#39;httpClient&#39;</span>
+Case.<span class="hljs-title function_">camel</span>(<span class="hljs-string">&quot;get_http_client&quot;</span>);   <span class="hljs-comment">// &#39;getHTTPClient&#39;</span>
+Case.<span class="hljs-title function_">capital</span>(<span class="hljs-string">&quot;oauth_token&quot;</span>);     <span class="hljs-comment">// &#39;OAuth Token&#39;</span>
+Case.<span class="hljs-title function_">pascal</span>(<span class="hljs-string">&quot;ios_app&quot;</span>);          <span class="hljs-comment">// &#39;iOSApp&#39;</span>
+Case.<span class="hljs-title function_">constant</span>(<span class="hljs-string">&quot;useHTTP2&quot;</span>);       <span class="hljs-comment">// &#39;USE_HTTP2&#39;</span></code></pre>
+      <p>Registered acronyms live in <code>Case._.acronyms</code> (<code>Map&lt;string, string&gt;</code>), so you can delete individual entries or call <code>Case._.acronyms.clear()</code> to reset.</p>
+
+      <h3 id="extending-case">Extending Case</h3>
+      <pre><code class="hljs language-js"><span class="hljs-keyword">const</span> bang = Case.<span class="hljs-title function_">type</span>(<span class="hljs-string">&quot;bang&quot;</span>, (s) =&gt; <span class="hljs-string">`<span class="hljs-subst">${Case.upper(s, <span class="hljs-string">&quot;!&quot;</span>)}</span>!`</span>);
+
+<span class="hljs-title function_">bang</span>(<span class="hljs-string">&quot;bang&quot;</span>);            <span class="hljs-comment">// &#39;BANG!&#39;</span>
+Case.<span class="hljs-title function_">bang</span>(<span class="hljs-string">&quot;bang&quot;</span>);       <span class="hljs-comment">// &#39;BANG!&#39;</span>
+Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;TEST!THIS!&quot;</span>);   <span class="hljs-comment">// &#39;bang&#39;</span></code></pre>
+      <p><code>Case.type(name, fn)</code> registers a custom converter for <code>Case.of()</code>, attaches it to the <code>Case</code> object (<code>Case[name]</code>), and returns <code>fn</code>.</p>
+
+      <h3 id="prototype">Optional <code>String.prototype</code> Helpers (<code>case/prototype</code>)</h3>
+      <pre><code class="hljs language-js"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;case/prototype&quot;</span>;
+
+<span class="hljs-string">&quot;this_is_nice&quot;</span>.<span class="hljs-title function_">toCamelCase</span>();            <span class="hljs-comment">// &#39;thisIsNice&#39;</span>
+<span class="hljs-string">&quot;best_case_ever&quot;</span>.<span class="hljs-title function_">toCapitalCase</span>(<span class="hljs-string">&quot;. &quot;</span>);    <span class="hljs-comment">// &#39;Best. Case. Ever&#39;</span>
+<span class="hljs-string">&quot;i&#39;m not sure&quot;</span>.<span class="hljs-title function_">toUpperCase</span>(<span class="hljs-string">&quot;/&quot;</span>, <span class="hljs-literal">true</span>);   <span class="hljs-comment">// &#39;IM/NOT/SURE&#39;</span></code></pre>
+      <blockquote>
+        <p><strong>Use at your own risk:</strong> <code>case/prototype</code> modifies <code>String.prototype</code> globally, including overriding native <code>toUpperCase</code> and <code>toLowerCase</code>.</p>
+      </blockquote>
+
+      <h2 id="typescript">TypeScript</h2>
+      <p><code>case</code> is written in TypeScript and ships bundled declarations for both <code>"case"</code> and <code>"case/prototype"</code>:</p>
+      <pre><code class="hljs language-ts"><span class="hljs-keyword">import</span> Case, { of, <span class="hljs-keyword">type</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;case&quot;</span>;
+<span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">CaseOfOptions</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;case&quot;</span>;
+
+<span class="hljs-keyword">const</span> opts: <span class="hljs-title class_">CaseOfOptions</span> = { <span class="hljs-attr">prefer</span>: [<span class="hljs-string">&quot;pascal&quot;</span>] };
+<span class="hljs-keyword">const</span> kind = <span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;Room&quot;</span>, opts); <span class="hljs-comment">// CaseType | undefined</span>
+
+<span class="hljs-comment">// Augment CaseAPI if you attach custom types to the Case object:</span>
+<span class="hljs-keyword">declare</span> <span class="hljs-keyword">module</span> <span class="hljs-string">&quot;case&quot;</span> {
+  <span class="hljs-keyword">interface</span> <span class="hljs-title class_">CaseAPI</span> {
+    <span class="hljs-title function_">bang</span>(<span class="hljs-attr">str</span>: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">string</span>;
+  }
+}</code></pre>
+
+      <h2 id="release-history">Release History &amp; Migration</h2>
+      <ul>
+        <li>See the <a href="CHANGELOG.html">Changelog</a> for full release notes from v1.0.0 through v2.0.0-rc1.</li>
+        <li>See <a href="MIGRATION-v2.html">Migrating to 2.x</a> if upgrading from 1.x.</li>
+      </ul>
+
+      <h2 id="license">License</h2>
+      <p>MIT</p>
+    </main>
+  </div>
+  <footer>
+    <span>Case 2.0.0-rc1 · MIT license · Copyright © Nathan Bubna</span>
+    <span><a href="https://github.com/nbubna/Case">GitHub</a> · <a href="https://www.npmjs.com/package/case">npm</a></span>
+  </footer>
+  <script src="Case.min.js"></script>
+  <script src="demo.js"></script>
+  <script src="toc.js"></script>
+</body>
+</html>

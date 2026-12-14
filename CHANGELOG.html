@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog · Case 2.0.0-rc1</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="stylesheets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Case <span class="brand-version">v2.0.0-rc1</span></a>
+      <nav aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="MIGRATION-v2.html">Migrating to 2.x</a>
+        <a href="CHANGELOG.html" aria-current="page">Changelog</a>
+      </nav>
+      <div class="ext-links">
+        <a href="https://www.npmjs.com/package/case">npm</a>
+        <a href="https://github.com/nbubna/Case">GitHub</a>
+      </div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="On this page">
+      <ul>
+        <li class="toc-group open">
+          <div class="toc-row">
+            <a href="#v2-0-0-rc1">2.0.0-rc1</a>
+            <button class="toc-toggle" type="button" aria-expanded="true" aria-label="Toggle 2.0.0-rc1 subsections">&#9656;</button>
+          </div>
+          <ul class="toc-sub">
+            <li><a href="#breaking-changes">Breaking changes</a></li>
+            <li><a href="#added">Added</a></li>
+            <li><a href="#changed">Changed</a></li>
+            <li><a href="#fixed">Fixed</a></li>
+          </ul>
+        </li>
+        <li><a href="#earlier-releases">Earlier releases</a></li>
+      </ul>
+    </aside>
+    <main id="content">
+      <h1>Changelog</h1>
+      <p>All notable changes to Case. Upgrading from 1.x? See <a href="MIGRATION-v2.html">Migrating to 2.x</a>.</p>
+
+      <h2 id="v2-0-0-rc1">2.0.0-rc1 — 2026-12-12</h2>
+      <p>First release candidate for 2.0.0, published under the <code>next</code> dist-tag (<code>npm install case@next</code>). <code>npm install case</code> continues to install 1.6.3 until 2.0.0 is final.</p>
+
+      <h3 id="breaking-changes">Breaking changes</h3>
+      <ul>
+        <li><strong>ESM-only distribution</strong> (<code>dist/Case.mjs</code>) with both default <code>Case</code> export and tree-shakeable named exports (<code>camel</code>, <code>snake</code>, <code>pascal</code>, <code>kebab</code>, <code>header</code>, <code>constant</code>, <code>upper</code>, <code>lower</code>, <code>capital</code>, <code>title</code>, <code>sentence</code>, <code>of</code>, <code>flip</code>, <code>random</code>, <code>type</code>, <code>acronym</code>, <code>_</code>). Browser <code>&lt;script&gt;</code> tags use <code>dist/Case.js</code> / <code>dist/Case.min.js</code> (<code>window.Case</code>). Node CommonJS works via <code>require(esm)</code>. Resolves <a href="https://github.com/nbubna/Case/issues/37">#37</a>.</li>
+        <li><strong>Node.js ≥ 22.12.0</strong> required.</li>
+        <li><strong>Removed <code>Case.squish</code></strong> (deprecated since v1.2.0; use <code>Case.pascal</code>).</li>
+        <li><strong>Removed <code>src/component.js</code></strong> (Component package manager support).</li>
+        <li><strong>Removed <code>dist/Case.plus.js</code> and <code>dist/Case.plus.min.js</code></strong>; <code>String.prototype</code> helpers moved to the opt-in ESM subpath <code>import "case/prototype"</code>.</li>
+        <li><strong>Standardized license to <code>MIT</code></strong> in <code>package.json</code> to match <code>LICENSE</code>. Resolves <a href="https://github.com/nbubna/Case/issues/54">#54</a>.</li>
+        <li><strong><code>dist/</code> is no longer tracked in git</strong> (generated via Vite on build/publish).</li>
+      </ul>
+
+      <h3 id="added">Added</h3>
+      <ul>
+        <li><strong>Acronym support (<code>Case.acronym(...words)</code>)</strong> — register custom acronyms (<code>"HTTP"</code>, <code>"API"</code>, <code>"OAuth"</code>, <code>"iOS"</code>, etc.) so converters preserve and split them cleanly. Resolves <a href="https://github.com/nbubna/Case/issues/19">#19</a>.</li>
+        <li><strong><code>Case.of()</code> options parameter</strong> — pass <code>{ types?, prefer?, names?, abbreviations? }</code> to control candidate types or disambiguate single-word strings. Resolves <a href="https://github.com/nbubna/Case/issues/52">#52</a>.</li>
+        <li><strong>Opt-in <code>case/prototype</code> subpath</strong> — replaces <code>toCase.js</code> / <code>Case.plus.js</code> as a typed ESM subpath.</li>
+        <li><strong><code>Case.type(name, fn)</code> returns <code>fn</code></strong> in addition to attaching <code>Case[name]</code> and registering the type for <code>Case.of()</code>.</li>
+        <li><strong>First-class TypeScript types</strong> — rewritten in strict TypeScript with bundled declarations (<code>dist/index.d.ts</code>, <code>dist/prototype.d.ts</code>) and augmentable <code>CaseAPI</code> interface.</li>
+      </ul>
+
+      <h3 id="changed">Changed</h3>
+      <ul>
+        <li>Migrated build from Grunt/UglifyJS to <strong>Vite 8</strong> with sourcemaps and bundled <code>.d.ts</code> via <code>unplugin-dts</code>.</li>
+        <li>Migrated tests from QUnit/PhantomJS to <strong>Vitest 5</strong> with enforced <strong>100% coverage</strong> thresholds.</li>
+        <li>Replaced JSHint and Travis CI with type-aware <code>oxlint</code>, <code>oxfmt</code>, <code>publint</code>, <code>attw</code>, integration smoke tests, and GitHub Actions CI across Linux (Node 22.12.0, 22, 24, 26) and Windows (Node 22).</li>
+        <li>Default branch migrated from <code>master</code> to <code>main</code>.</li>
+      </ul>
+
+      <h3 id="fixed">Fixed</h3>
+      <ul>
+        <li>Improved <code>re.relax</code> acronym splitting so <code>Case.constant("useHTTP2")</code> returns <code>"USE_HTTP2"</code> and <code>Case.snake("HTTPServer")</code> returns <code>"http_server"</code>.</li>
+        <li>Capitalize small words in <code>Case.title()</code> after subtitle/clause punctuation and a space (e.g. <code>"The Lord of the Rings: A Tale of Two Towers"</code>).</li>
+        <li>Fixed TypeScript declarations: <code>Case.of()</code> returns <code>CaseType | undefined</code>, <code>upper</code>/<code>lower</code>/<code>capital</code> accept <code>null | undefined</code> for <code>fill</code>, and <code>Case._</code> is fully typed.</li>
+      </ul>
+
+      <h2 id="earlier-releases">Earlier releases</h2>
+      <ul>
+        <li>2020-03-24 <a href="https://github.com/nbubna/Case/tree/1.6.3">v1.6.3</a> — update license structure in <code>package.json</code> for automated checkers</li>
+        <li>2019-07-26 <a href="https://github.com/nbubna/Case/tree/1.6.2">v1.6.2</a> — allow importing as default</li>
+        <li>2019-01-11 <a href="https://github.com/nbubna/Case/tree/1.6.1">v1.6.1</a> — update typings to include <code>abbreviations</code> argument for <code>Case.sentence</code></li>
+        <li>2018-11-15 <a href="https://github.com/nbubna/Case/tree/1.6.0">v1.6.0</a> — support <code>abbreviations</code> argument for <code>Case.sentence</code></li>
+        <li>2018-05-04 <a href="https://github.com/nbubna/Case/tree/1.5.5">v1.5.5</a> — fix corner case of bad decamelizing of string with number after caps</li>
+        <li>2017-10-23 <a href="https://github.com/nbubna/Case/tree/1.5.4">v1.5.4</a> — shift order of <code>Case.of</code> tests to prioritize <code>'capital'</code> over <code>'header'</code></li>
+        <li>2017-07-11 <a href="https://github.com/nbubna/Case/tree/1.5.3">v1.5.3</a> — <code>Case.of</code> and <code>to[Type]Case</code> functions accept extra arguments</li>
+        <li>2017-03-09 <a href="https://github.com/nbubna/Case/tree/1.5.2">v1.5.2</a> — add Header-Case and expose <code>noApostrophes</code> option for upper/lower/capital</li>
+        <li>2016-11-11 <a href="https://github.com/nbubna/Case/tree/1.4.2">v1.4.2</a> — add typings for TypeScript support</li>
+        <li>2016-02-08 <a href="https://github.com/nbubna/Case/tree/1.4.1">v1.4.1</a> — fix swallowed prefix/suffix on lone words</li>
+        <li>2016-02-07 <a href="https://github.com/nbubna/Case/tree/1.4.0">v1.4.0</a> — fix apostrophe handling</li>
+        <li>2016-02-01 <a href="https://github.com/nbubna/Case/tree/1.3.3">v1.3.3</a> — <code>Case.of('foo')</code> returns <code>lower</code>, not <code>snake</code></li>
+        <li>2015-12-02 <a href="https://github.com/nbubna/Case/tree/1.3.2">v1.3.2</a> — fix title case when small word is first or last</li>
+        <li>2015-10-27 <a href="https://github.com/nbubna/Case/tree/1.3.0">v1.3.0</a> — add <code>Case.kebab</code> and <code>Case.random</code></li>
+        <li>2015-01-28 <a href="https://github.com/nbubna/Case/tree/1.2.1">v1.2.1</a> — fix UMD regression</li>
+        <li>2015-01-27 <a href="https://github.com/nbubna/Case/tree/1.2.0">v1.2.0</a> — deprecate <code>squish</code> in favor of <code>pascal</code></li>
+        <li>2014-10-24 <a href="https://github.com/nbubna/Case/tree/1.1.2">v1.1.2</a> — regexps are extensible and support more Latin diacritics</li>
+        <li>2013-08-23 <a href="https://github.com/nbubna/Case/tree/1.0.3">v1.0.3</a> — better support for Node, Component, and AMD</li>
+        <li>2013-06-20 <a href="https://github.com/nbubna/Case/tree/1.0.1">v1.0.1</a> — regex improvements</li>
+        <li>2013-06-10 <a href="https://github.com/nbubna/Case/tree/1.0.0">v1.0.0</a> — public initial release</li>
+      </ul>
+    </main>
+  </div>
+  <footer>
+    <span>Case 2.0.0-rc1 · MIT license · Copyright © Nathan Bubna</span>
+    <span><a href="https://github.com/nbubna/Case">GitHub</a> · <a href="https://www.npmjs.com/package/case">npm</a></span>
+  </footer>
+  <script src="toc.js"></script>
+</body>
+</html>
