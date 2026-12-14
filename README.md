@@ -76,17 +76,17 @@ Each conversion function first "undoes" previous case manipulations before apply
 
 ### Code Helpers
 
-| Function             | Example                    | Result      |
-| -------------------- | -------------------------- | ----------- |
-| `Case.snake(str)`    | `Case.snake("Foo bar!")`   | `'foo_bar'` |
-| `Case.pascal(str)`   | `Case.pascal("foo.bar")`   | `'FooBar'`  |
-| `Case.camel(str)`    | `Case.camel("foo, bar")`   | `'fooBar'`  |
-| `Case.kebab(str)`    | `Case.kebab("Foo? Bar.")`  | `'foo-bar'` |
-| `Case.header(str)`   | `Case.header("fooBar=")`   | `'Foo-Bar'` |
-| `Case.constant(str)` | `Case.constant("Foo-Bar")` | `'FOO_BAR'` |
-| `Case.dot(str)` | `Case.dot("userAccountId")` | `'user.account.id'` |
-| `Case.path(str)` | `Case.path("userAccountId")` | `'user/account/id'` |
-| `Case.flat(str)` | `Case.flat("userAccountId")` | `'useraccountid'` |
+| Function             | Example                      | Result              |
+| -------------------- | ---------------------------- | ------------------- |
+| `Case.snake(str)`    | `Case.snake("Foo bar!")`     | `'foo_bar'`         |
+| `Case.pascal(str)`   | `Case.pascal("foo.bar")`     | `'FooBar'`          |
+| `Case.camel(str)`    | `Case.camel("foo, bar")`     | `'fooBar'`          |
+| `Case.kebab(str)`    | `Case.kebab("Foo? Bar.")`    | `'foo-bar'`         |
+| `Case.header(str)`   | `Case.header("fooBar=")`     | `'Foo-Bar'`         |
+| `Case.constant(str)` | `Case.constant("Foo-Bar")`   | `'FOO_BAR'`         |
+| `Case.dot(str)`      | `Case.dot("userAccountId")`  | `'user.account.id'` |
+| `Case.path(str)`     | `Case.path("userAccountId")` | `'user/account/id'` |
+| `Case.flat(str)`     | `Case.flat("userAccountId")` | `'useraccountid'`   |
 
 ### UI Helpers
 
@@ -140,19 +140,19 @@ Pass per-call acronyms as a second argument (or via `Case.of(str, { acronyms })`
 
 ```js
 // Per-call (isolated, overrides global acronyms; pass [] to opt out)
-Case.pascal("http_client", ["HTTP"]);              // 'HTTPClient'
-Case.camel("get_oauth_token", ["OAuth"]);          // 'getOAuthToken'
-Case.of("HTTPClient", { acronyms: ["HTTP"] });     // 'pascal'
+Case.pascal("http_client", ["HTTP"]); // 'HTTPClient'
+Case.camel("get_oauth_token", ["OAuth"]); // 'getOAuthToken'
+Case.of("HTTPClient", { acronyms: ["HTTP"] }); // 'pascal'
 
 // Or register globally across all converters
 Case.acronym("HTTP", "API", "OAuth", "iOS");
 
-Case.pascal("http_client");       // 'HTTPClient'
-Case.camel("http_client");        // 'httpClient'
-Case.camel("get_http_client");    // 'getHTTPClient'
-Case.capital("oauth_token");      // 'OAuth Token'
-Case.pascal("ios_app");           // 'iOSApp'
-Case.snake("HTTPAPI");            // 'http_api'
+Case.pascal("http_client"); // 'HTTPClient'
+Case.camel("http_client"); // 'httpClient'
+Case.camel("get_http_client"); // 'getHTTPClient'
+Case.capital("oauth_token"); // 'OAuth Token'
+Case.pascal("ios_app"); // 'iOSApp'
+Case.snake("HTTPAPI"); // 'http_api'
 ```
 
 Registered acronyms live in `Case._.acronyms` (`Map<string, string>`), so you can remove individual entries or call `Case._.acronyms.clear()` to reset.
@@ -162,9 +162,9 @@ Registered acronyms live in `Case._.acronyms` (`Map<string, string>`), so you ca
 ```js
 const pascalSnake = Case.type("pascalSnake", (s) => Case.capital(s, "_", true));
 
-pascalSnake("foo bar");         // 'Foo_Bar'
-Case.pascalSnake("foo bar");    // 'Foo_Bar'
-Case.of("Foo_Bar");             // 'pascalSnake'
+pascalSnake("foo bar"); // 'Foo_Bar'
+Case.pascalSnake("foo bar"); // 'Foo_Bar'
+Case.of("Foo_Bar"); // 'pascalSnake'
 ```
 
 `Case.type(name, fn)` registers a custom converter for `Case.of()`, attaches it to the `Case` object (`Case[name]`), and returns `fn`.
