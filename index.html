@@ -180,15 +180,21 @@ Case.<span class="hljs-title function_">random</span>(<span class="hljs-string">
       </ul>
 
       <h3 id="acronyms">Acronyms</h3>
-      <p>Register domain-specific acronyms with <code>Case.acronym(...words)</code> so converters preserve their canonical casing across <code>pascal</code>, <code>camel</code>, <code>capital</code>, <code>header</code>, <code>title</code>, <code>sentence</code>, and <code>of</code>:</p>
-      <pre><code class="hljs language-js">Case.<span class="hljs-title function_">acronym</span>(<span class="hljs-string">&quot;HTTP&quot;</span>, <span class="hljs-string">&quot;API&quot;</span>, <span class="hljs-string">&quot;OAuth&quot;</span>, <span class="hljs-string">&quot;iOS&quot;</span>);
+      <p>Pass per-call acronyms as a second argument (or via <code>Case.of(str, { acronyms })</code>), or register domain-specific acronyms globally with <code>Case.acronym(...words)</code>:</p>
+      <pre><code class="hljs language-js"><span class="hljs-comment">// Per-call (isolated, overrides global acronyms; pass [] to opt out)</span>
+Case.<span class="hljs-title function_">pascal</span>(<span class="hljs-string">&quot;http_client&quot;</span>, [<span class="hljs-string">&quot;HTTP&quot;</span>]);              <span class="hljs-comment">// &#39;HTTPClient&#39;</span>
+Case.<span class="hljs-title function_">camel</span>(<span class="hljs-string">&quot;get_oauth_token&quot;</span>, [<span class="hljs-string">&quot;OAuth&quot;</span>]);          <span class="hljs-comment">// &#39;getOAuthToken&#39;</span>
+Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;HTTPClient&quot;</span>, { <span class="hljs-attr">acronyms</span>: [<span class="hljs-string">&quot;HTTP&quot;</span>] });     <span class="hljs-comment">// &#39;pascal&#39;</span>
+
+<span class="hljs-comment">// Or register globally across all converters</span>
+Case.<span class="hljs-title function_">acronym</span>(<span class="hljs-string">&quot;HTTP&quot;</span>, <span class="hljs-string">&quot;API&quot;</span>, <span class="hljs-string">&quot;OAuth&quot;</span>, <span class="hljs-string">&quot;iOS&quot;</span>);
 
 Case.<span class="hljs-title function_">pascal</span>(<span class="hljs-string">&quot;http_client&quot;</span>);      <span class="hljs-comment">// &#39;HTTPClient&#39;</span>
 Case.<span class="hljs-title function_">camel</span>(<span class="hljs-string">&quot;http_client&quot;</span>);       <span class="hljs-comment">// &#39;httpClient&#39;</span>
 Case.<span class="hljs-title function_">camel</span>(<span class="hljs-string">&quot;get_http_client&quot;</span>);   <span class="hljs-comment">// &#39;getHTTPClient&#39;</span>
 Case.<span class="hljs-title function_">capital</span>(<span class="hljs-string">&quot;oauth_token&quot;</span>);     <span class="hljs-comment">// &#39;OAuth Token&#39;</span>
 Case.<span class="hljs-title function_">pascal</span>(<span class="hljs-string">&quot;ios_app&quot;</span>);          <span class="hljs-comment">// &#39;iOSApp&#39;</span>
-Case.<span class="hljs-title function_">constant</span>(<span class="hljs-string">&quot;useHTTP2&quot;</span>);       <span class="hljs-comment">// &#39;USE_HTTP2&#39;</span></code></pre>
+Case.<span class="hljs-title function_">snake</span>(<span class="hljs-string">&quot;HTTPAPI&quot;</span>);           <span class="hljs-comment">// &#39;http_api&#39;</span></code></pre>
       <p>Registered acronyms live in <code>Case._.acronyms</code> (<code>Map&lt;string, string&gt;</code>), so you can delete individual entries or call <code>Case._.acronyms.clear()</code> to reset.</p>
 
       <h3 id="extending-case">Extending Case</h3>
