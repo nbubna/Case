@@ -16,8 +16,10 @@ An extensible string utility for converting, identifying, and flipping string ca
 
 ## Install
 
+Install the 2.0.0 release candidate from the `next` dist-tag. `npm install case` keeps installing **1.6.3** until 2.0.0 is final.
+
 ```sh
-npm install case
+npm install case@next
 ```
 
 > **ESM only · Node ≥ 22.12.0** — `import Case from "case"` or `import { camel, snake } from "case"`. Upgrading from 1.x? See [MIGRATION-v2.md](./MIGRATION-v2.md).
@@ -27,10 +29,10 @@ npm install case
 
 - **CDN / `<script>` tag** (attaches `window.Case`):
   ```html
-  <!-- jsDelivr -->
-  <script src="https://cdn.jsdelivr.net/npm/case/dist/Case.min.js"></script>
+  <!-- jsDelivr (release candidate; drop @next once 2.0.0 is latest) -->
+  <script src="https://cdn.jsdelivr.net/npm/case@next/dist/Case.min.js"></script>
   <!-- or unpkg -->
-  <script src="https://unpkg.com/case/dist/Case.min.js"></script>
+  <script src="https://unpkg.com/case@next/dist/Case.min.js"></script>
   ```
   Unminified build is also available at `dist/Case.js`.
 - **Node CommonJS** (Node ≥ 22.12.0 via [`require(esm)`](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require)):
@@ -90,11 +92,14 @@ Each conversion function first "undoes" previous case manipulations before apply
 
 ### UI Helpers
 
-| Function                                     | Example                                         | Result              |
-| -------------------------------------------- | ----------------------------------------------- | ------------------- |
-| `Case.title(str)`                            | `Case.title("foo v. bar")`                      | `'Foo v. Bar'`      |
-| `Case.sentence(str, names?, abbreviations?)` | `Case.sentence('"foo!" said bar', ["Bar"])`     | `'"Foo!" said Bar'` |
-|                                              | `Case.sentence("the 12 oz. can", null, ["oz"])` | `'The 12 oz. can'`  |
+| Function                                     | Example                                         | Result                     |
+| -------------------------------------------- | ----------------------------------------------- | -------------------------- |
+| `Case.title(str)`                            | `Case.title("foo v. bar")`                      | `'Foo v. Bar'`             |
+|                                              | `Case.title("hello! a new beginning")`          | `'Hello! A New Beginning'` |
+| `Case.sentence(str, names?, abbreviations?)` | `Case.sentence('"foo!" said bar', ["Bar"])`     | `'"Foo!" said Bar'`        |
+|                                              | `Case.sentence("the 12 oz. can", null, ["oz"])` | `'The 12 oz. can'`         |
+
+`Case.title` lowercases small words (`a`, `of`, `the`, …) unless they are first, last, or follow a break (`:`, `;`, `?`, `!`, `.`, or a dash). A comma does not start a new title.
 
 `Case.sentence(str, names, abbreviations)` accepts an array of proper names that should be capitalized regardless of location in the sentence, plus an optional list of abbreviations (words that end in a period without ending a sentence).
 
