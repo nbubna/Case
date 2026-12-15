@@ -96,6 +96,7 @@
           },
         },
         { fn: "flip", value: "tOGGLE cAPS lOCK!" },
+        { fn: "alternate", value: "Hello, World!" },
         { fn: "random", value: "The quick brown fox jumps over the lazy dog." },
       ],
     },

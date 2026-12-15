@@ -61,7 +61,7 @@
 
       <h3 id="added">Added</h3>
       <ul>
-        <li><strong>New built-in converters</strong> — <code>Case.dot</code> (<code>foo.bar</code>), <code>Case.path</code> (<code>foo/bar</code>), and <code>Case.flat</code> (<code>foobar</code>), with named exports, <code>Case.of()</code> support, and <code>case/prototype</code> helpers.</li>
+        <li><strong>New built-in converters &amp; utilities</strong> — <code>Case.dot</code> (<code>foo.bar</code>), <code>Case.path</code> (<code>foo/bar</code>), <code>Case.flat</code> (<code>foobar</code>), and <code>Case.alternate</code> (<code>hElLo, WoRlD!</code>), with named exports, <code>Case.of()</code> support for <code>dot</code>/<code>path</code>/<code>flat</code>, and <code>case/prototype</code> helpers.</li>
         <li><strong>Acronym support (<code>Case.acronym(...words)</code> + per-call <code>acronyms</code>)</strong> — register custom acronyms globally or pass <code>acronyms</code> per call (e.g. <code>Case.pascal("http_client", ["HTTP"])</code>, <code>Case.of("HTTPClient", { acronyms: ["HTTP"] })</code>) with cached compiled regexes. Resolves <a href="https://github.com/nbubna/Case/issues/19">#19</a>.</li>
         <li><strong><code>Case.of()</code> options parameter</strong> — pass <code>{ types?, prefer?, names?, abbreviations? }</code> to control candidate types or disambiguate single-word strings. Resolves <a href="https://github.com/nbubna/Case/issues/52">#52</a>.</li>
         <li><strong>Opt-in <code>case/prototype</code> subpath</strong> — replaces <code>toCase.js</code> / <code>Case.plus.js</code> as a typed ESM subpath.</li>

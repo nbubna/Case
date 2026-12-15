@@ -171,10 +171,12 @@ Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quo
 Case.<span class="hljs-title function_">of</span>(<span class="hljs-string">&quot;Room&quot;</span>, { <span class="hljs-attr">types</span>: [<span class="hljs-string">&quot;camel&quot;</span>, <span class="hljs-string">&quot;pascal&quot;</span>, <span class="hljs-string">&quot;snake&quot;</span>] }); <span class="hljs-comment">// &#39;pascal&#39;</span>
 
 Case.<span class="hljs-title function_">flip</span>(<span class="hljs-string">&quot;FlipMe&quot;</span>);                                  <span class="hljs-comment">// &#39;fLIPmE&#39;</span>
+Case.<span class="hljs-title function_">alternate</span>(<span class="hljs-string">&quot;Hello, World!&quot;</span>);                      <span class="hljs-comment">// &#39;hElLo, WoRlD!&#39;</span>
 Case.<span class="hljs-title function_">random</span>(<span class="hljs-string">&quot;Hello!&quot;</span>);                                <span class="hljs-comment">// e.g. &#39;hElLO!&#39;</span></code></pre>
       <ul>
-        <li><code>Case.of(str[, options])</code> — identifies the case of a string, returning <code>undefined</code> if it does not match a known type. Pass <code>{ types?, prefer?, names?, abbreviations? }</code> to restrict candidate types or override priority for ambiguous single-word strings.</li>
+        <li><code>Case.of(str[, options])</code> — identifies the case of a string, returning <code>undefined</code> if it does not match a known type. Pass <code>{ types?, prefer?, names?, abbreviations?, acronyms? }</code> to restrict candidate types or override priority for ambiguous single-word strings.</li>
         <li><code>Case.flip(str)</code> — reverses the case of letters with no other changes.</li>
+        <li><code>Case.alternate(str)</code> — alternates the case of letters (<code>hElLo, WoRlD!</code>) with no other changes.</li>
         <li><code>Case.random(str)</code> — randomizes the case of letters with no other changes.</li>
       </ul>
 
