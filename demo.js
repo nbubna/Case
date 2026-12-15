@@ -4,7 +4,14 @@
       title: "Foundations",
       items: [
         { fn: "upper", value: "don't_stop_believin" },
-        { fn: "lower", value: "THIS_IS_A_SHOUTING_EXAMPLE" },
+        {
+          fn: "lower",
+          value: "DON'T KEEP 'EM!",
+          suffix: ', "/", true',
+          run: function (v) {
+            return Case.lower(v, "/", true);
+          },
+        },
         { fn: "capital", value: "thisIsATestByNASAEngineers" },
       ],
     },
@@ -13,7 +20,23 @@
       items: [
         { fn: "snake", value: "Hello, World! How's it going?" },
         { fn: "pascal", value: "http_api_response_parser" },
+        {
+          fn: "pascal",
+          value: "http_api_response_parser",
+          suffix: ', ["HTTP", "API"]',
+          run: function (v) {
+            return Case.pascal(v, ["HTTP", "API"]);
+          },
+        },
         { fn: "camel", value: "get-user-profile-by-id" },
+        {
+          fn: "camel",
+          value: "get_oauth_token",
+          suffix: ', ["OAuth"]',
+          run: function (v) {
+            return Case.camel(v, ["OAuth"]);
+          },
+        },
         { fn: "kebab", value: "MyAwesomeComponentName" },
         { fn: "header", value: "x_forwarded_for" },
         { fn: "constant", value: "useHTTP2Protocol" },
@@ -26,6 +49,14 @@
       title: "UI Helpers",
       items: [
         { fn: "title", value: "the lord of the rings: a tale of two towers" },
+        {
+          fn: "title",
+          value: "working with oauth and ios",
+          suffix: ', ["OAuth", "iOS"]',
+          run: function (v) {
+            return Case.title(v, ["OAuth", "iOS"]);
+          },
+        },
         {
           fn: "sentence",
           value: "HEY! DID YOU BUY THE 12 OZ. CAN FOR BOB?",
@@ -40,6 +71,30 @@
       title: "Utilities",
       items: [
         { fn: "of", value: "this_is_snake_case" },
+        {
+          fn: "of",
+          value: "Room",
+          suffix: ', { prefer: ["pascal"] }',
+          run: function (v) {
+            return Case.of(v, { prefer: ["pascal"] });
+          },
+        },
+        {
+          fn: "of",
+          value: "HTTPClient",
+          suffix: ', { acronyms: ["HTTP"] }',
+          run: function (v) {
+            return Case.of(v, { acronyms: ["HTTP"] });
+          },
+        },
+        {
+          fn: "of",
+          value: "Hello there, Bob!",
+          suffix: ', ["Bob"]',
+          run: function (v) {
+            return Case.of(v, ["Bob"]);
+          },
+        },
         { fn: "flip", value: "tOGGLE cAPS lOCK!" },
         { fn: "random", value: "The quick brown fox jumps over the lazy dog." },
       ],
