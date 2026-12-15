@@ -398,6 +398,12 @@ th, td {
   text-align: left;
   vertical-align: top;
 }
+.api-desc {
+  display: block;
+  padding-left: 3rem;
+  font-size: 0.85em;
+  color: var(--muted);
+}
 thead th {
   background: var(--table-head-bg);
   font-weight: 600;
