@@ -2,15 +2,19 @@ import { afterEach, describe, expect, it } from "vitest";
 import Case, {
   _,
   acronym,
+  alternate,
   camel,
   capital,
   constant,
+  dot,
+  flat,
   flip,
   header,
   kebab,
   lower,
   of,
   pascal,
+  path,
   random,
   sentence,
   snake,
@@ -20,11 +24,13 @@ import Case, {
 } from "../src/case";
 import type { BuiltInCaseType } from "../src/case";
 
-const types: Record<BuiltInCaseType, string> = {
+const types: Record<Exclude<BuiltInCaseType, "flat">, string> = {
   camel: "thisIsNiceAndTidyNathan",
   pascal: "ThisIsNiceAndTidyNathan",
   snake: "this_is_nice_and_tidy_nathan",
   kebab: "this-is-nice-and-tidy-nathan",
+  dot: "this.is.nice.and.tidy.nathan",
+  path: "this/is/nice/and/tidy/nathan",
   upper: "THIS IS NICE AND TIDY, NATHAN.",
   lower: "this is nice and tidy, nathan.",
   header: "This-Is-Nice-And-Tidy-Nathan",
@@ -42,7 +48,7 @@ afterEach(() => {
   for (const key of Object.keys(Case)) {
     if (
       !builtInOrder.includes(key) &&
-      !["_", "of", "flip", "random", "type", "acronym"].includes(key)
+      !["_", "of", "flip", "alternate", "random", "type", "acronym"].includes(key)
     ) {
       delete Case[key];
     }
@@ -52,7 +58,7 @@ afterEach(() => {
 });
 
 describe("Case conversion matrix", () => {
-  const names = Object.keys(types) as BuiltInCaseType[];
+  const names = Object.keys(types) as Exclude<BuiltInCaseType, "flat">[];
   for (const a of names) {
     for (const b of names) {
       it(`${a} to ${b}`, () => {
@@ -63,11 +69,14 @@ describe("Case conversion matrix", () => {
         expect(direct).toBe(expected);
       });
     }
+    it(`${a} to flat`, () => {
+      expect(Case.flat(types[a])).toBe("thisisniceandtidynathan");
+    });
   }
 });
 
 describe("Case identification (Case.of)", () => {
-  const names = Object.keys(types) as BuiltInCaseType[];
+  const names = Object.keys(types) as Exclude<BuiltInCaseType, "flat">[];
   for (const c of names) {
     it(`identifies ${c}`, () => {
       const actual = c === "sentence" ? Case.of(types[c], properNames) : Case.of(types[c]);
@@ -83,6 +92,9 @@ describe("Case identification (Case.of)", () => {
   it("preserves default Case.of priorities", () => {
     expect(Case.of("foo")).toBe("lower");
     expect(Case.of("foo_bar")).toBe("snake");
+    expect(Case.of("foo.bar")).toBe("dot");
+    expect(Case.of("foo/bar")).toBe("path");
+    expect(Case.of("foobar", { prefer: ["flat"] })).toBe("flat");
     expect(Case.of("Bread")).toBe("capital");
     expect(Case.of("Content-Type")).toBe("header");
   });
@@ -122,12 +134,16 @@ describe("Named exports", () => {
     expect(pascal).toBe(Case.pascal);
     expect(camel).toBe(Case.camel);
     expect(kebab).toBe(Case.kebab);
+    expect(dot).toBe(Case.dot);
+    expect(path).toBe(Case.path);
+    expect(flat).toBe(Case.flat);
     expect(header).toBe(Case.header);
     expect(constant).toBe(Case.constant);
     expect(title).toBe(Case.title);
     expect(sentence).toBe(Case.sentence);
     expect(of).toBe(Case.of);
     expect(flip).toBe(Case.flip);
+    expect(alternate).toBe(Case.alternate);
     expect(random).toBe(Case.random);
     expect(type).toBe(Case.type);
     expect(acronym).toBe(Case.acronym);
@@ -166,6 +182,16 @@ describe("flip", () => {
   ])("%s", (_name, input, output) => {
     expect(Case.flip(input)).toBe(output);
     expect(Case.flip(output)).toBe(input);
+  });
+});
+
+describe("alternate", () => {
+  it("alternates letter case while preserving non-letters", () => {
+    expect(Case.alternate("Hello, World!")).toBe("hElLo, WoRlD!");
+    expect(Case.alternate("foo_bar123")).toBe("fOo_BaR123");
+    expect(Case.alternate("résumé")).toBe("rÉsUmÉ");
+    expect(Case.alternate(".,?!_ ")).toBe(".,?!_ ");
+    expect(Case.alternate("")).toBe("");
   });
 });
 
@@ -263,18 +289,68 @@ describe("Acronym support (#19)", () => {
   });
 
   it("splits exact acronyms without breaking non-acronym words", () => {
-    Case.acronym("HTTP");
+    Case.acronym("HTTP", "ID", "OS");
     expect(Case.snake("getHTTPClientForServer")).toBe("get_http_client_for_server");
     expect(Case.snake("HTTPS")).toBe("https");
+    expect(Case.snake("VALID")).toBe("valid");
+    expect(Case.pascal("ANDROID")).toBe("Android");
+    expect(Case.snake("BIOS")).toBe("bios");
+    expect(Case.snake("getVALIDClient")).toBe("get_valid_client");
     expect(Case.applyAcronymsTest).toBeUndefined();
     expect(_.applyAcronyms("use http now")).toBe("use HTTP now");
+  });
+
+  it("supports per-call acronyms parameter and Case.of({ acronyms })", () => {
+    // Per-call without any global registration
+    expect(Case.pascal("http_client", ["HTTP"])).toBe("HTTPClient");
+    expect(Case.camel("get_oauth_token", ["OAuth"])).toBe("getOAuthToken");
+    expect(Case.snake("OAuthTokenManager", ["OAuth"])).toBe("oauth_token_manager");
+    expect(Case.header("http_api", ["HTTP", "API"])).toBe("HTTP-API");
+    expect(Case.title("working with oauth and ios", ["OAuth", "iOS"])).toBe(
+      "Working With OAuth and iOS",
+    );
+    expect(Case.dot("iOSAppDelegate", ["iOS"])).toBe("ios.app.delegate");
+    expect(Case.path("iOSAppDelegate", ["iOS"])).toBe("ios/app/delegate");
+    expect(Case.flat("iOSAppDelegate", ["iOS"])).toBe("iosappdelegate");
+    expect(Case.kebab("iOSAppDelegate", ["iOS"])).toBe("ios-app-delegate");
+    expect(Case.constant("iOSAppDelegate", ["iOS"])).toBe("IOS_APP_DELEGATE");
+    expect(Case.pascal("http_client", [""])).toBe("HttpClient");
+
+    // Global registration stays untouched
+    expect(Case.pascal("http_client")).toBe("HttpClient");
+
+    // Per-call overrides global acronyms (and [] opts out completely)
+    Case.acronym("HTTP");
+    expect(Case.pascal("http_client")).toBe("HTTPClient");
+    expect(Case.pascal("http_client", [])).toBe("HttpClient");
+    expect(Case.pascal("http_api", ["API"])).toBe("HttpAPI");
+
+    // Direct Map mutations invalidate the compiled cache
+    expect(Case._.acronyms.delete("http")).toBe(true);
+    expect(Case.pascal("http_client")).toBe("HttpClient");
+
+    // Case.of({ acronyms }) works across converters without polluting fill/names
+    expect(Case.of("HTTPClient", { acronyms: ["HTTP"] })).toBe("pascal");
+    expect(Case.of("OAuth Token", { acronyms: ["OAuth"] })).toBe("capital");
+    expect(Case.of("Use HTTP now.", { acronyms: ["HTTP"] })).toBe("sentence");
+    expect(Case.of("hello world", { acronyms: ["HTTP"] })).toBe("lower");
+    expect(Case.of("HELLO WORLD", { acronyms: ["HTTP"] })).toBe("upper");
+    Case.acronym("HTTP");
+    expect(Case.of("HttpClient", { acronyms: [] })).toBe("pascal");
+  });
+
+  it("handles leading uppercase acronyms in camel without global registration", () => {
+    expect(Case.camel("HTTPClient")).toBe("httpClient");
+    expect(Case.camel("HTTP2Server")).toBe("http2Server");
+    expect(Case.camel("AWord")).toBe("aWord");
+    expect(Case.pascal("HTTPClient")).toBe("HTTPClient");
   });
 });
 
 describe("Historical issues & edge cases", () => {
   it("#1 - single letter word decamel-izing", () => {
     expect(Case.snake("thisIsATest")).toBe("this_is_a_test");
-    expect(Case.capital("thisIsATestByESHAResearch")).toBe("This Is A Test By ESHA Research");
+    expect(Case.capital("thisIsATestByNASAEngineers")).toBe("This Is A Test By NASA Engineers");
   });
 
   it("#7 - diacritics", () => {
@@ -288,6 +364,21 @@ describe("Historical issues & edge cases", () => {
     expect(Case.title("the challenge of")).toBe("The Challenge Of");
     expect(Case.title("FARTHER IN")).toBe("Farther In");
     expect(Case.title("and...")).toBe("And...");
+  });
+
+  it("caps small words after subtitle/clause punctuation in title", () => {
+    expect(Case.title("the lord of the rings: a tale of two towers")).toBe(
+      "The Lord of the Rings: A Tale of Two Towers",
+    );
+    expect(Case.title("star wars: the empire strikes back")).toBe(
+      "Star Wars: The Empire Strikes Back",
+    );
+    expect(Case.title("part one - the awakening")).toBe("Part One - The Awakening");
+    expect(Case.title("hello! a new beginning")).toBe("Hello! A New Beginning");
+    expect(Case.title('he said: "a new hope"')).toBe('He Said: "A New Hope"');
+    // Commas and abbreviations do not trigger subtitle capitalization
+    expect(Case.title("lions, tigers, and bears")).toBe("Lions, Tigers, and Bears");
+    expect(Case.title("foo v. bar")).toBe("Foo v. Bar");
   });
 
   it('#14 - Case.of("foo") -> "lower", not "snake"', () => {

@@ -4,6 +4,9 @@ export type BuiltInCaseType =
   | "constant"
   | "camel"
   | "kebab"
+  | "dot"
+  | "path"
+  | "flat"
   | "upper"
   | "capital"
   | "header"
@@ -24,6 +27,8 @@ export interface CaseOfOptions {
   names?: readonly string[] | null;
   /** Abbreviations that end with a period without ending a sentence. */
   abbreviations?: readonly string[];
+  /** Per-call acronyms to preserve (overrides globally registered `Case.acronym(...)`). */
+  acronyms?: readonly string[];
 }
 
 export interface CaseRegexps {
@@ -76,13 +81,16 @@ export interface CaseAPI {
   upper: (str: string, fill?: string | null, noApostrophes?: boolean) => string;
   lower: (str: string, fill?: string | null, noApostrophes?: boolean) => string;
   capital: (str: string, fill?: string | null, noApostrophes?: boolean) => string;
-  snake: (str: string) => string;
-  pascal: (str: string) => string;
-  camel: (str: string) => string;
-  kebab: (str: string) => string;
-  header: (str: string) => string;
-  constant: (str: string) => string;
-  title: (str: string) => string;
+  snake: (str: string, acronyms?: readonly string[]) => string;
+  pascal: (str: string, acronyms?: readonly string[]) => string;
+  camel: (str: string, acronyms?: readonly string[]) => string;
+  kebab: (str: string, acronyms?: readonly string[]) => string;
+  header: (str: string, acronyms?: readonly string[]) => string;
+  constant: (str: string, acronyms?: readonly string[]) => string;
+  dot: (str: string, acronyms?: readonly string[]) => string;
+  path: (str: string, acronyms?: readonly string[]) => string;
+  flat: (str: string, acronyms?: readonly string[]) => string;
+  title: (str: string, acronyms?: readonly string[]) => string;
   sentence: (
     str: string,
     names?: readonly string[] | null,
@@ -90,6 +98,7 @@ export interface CaseAPI {
   ) => string;
   of: CaseOfFn;
   flip: (str: string) => string;
+  alternate: (str: string) => string;
   random: (str: string) => string;
   type: <F extends CaseConverter>(name: string, fn: F) => F;
   acronym: (...words: string[]) => CaseAPI;

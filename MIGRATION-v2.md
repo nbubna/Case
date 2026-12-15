@@ -46,8 +46,9 @@ Every entry point is listed in `package.json` `exports`; deep imports outside th
 
 ## Behavioral improvements to note
 
+- **New built-in converters**: Added `Case.dot` (`foo.bar`), `Case.path` (`foo/bar`), and `Case.flat` (`foobar`) with named exports, `Case.of()` support, and `case/prototype` helpers.
 - **Acronym + digit splitting**: `Case.constant("useHTTP2")` now returns `"USE_HTTP2"` (was `"USE_HTT_P2"`), and `Case.snake("HTTPServer")` returns `"http_server"` (was `"httpserver"`).
-- **Acronym registration**: Call `Case.acronym("HTTP", "API", "OAuth")` to preserve domain acronyms across converters. No acronyms are registered by default.
+- **Acronym support**: Pass per-call acronyms as a second argument (e.g. `Case.pascal("http_client", ["HTTP"])`, `Case.of("HTTPClient", { acronyms: ["HTTP"] })`) or register them globally with `Case.acronym("HTTP", "API", "OAuth")`. No acronyms are registered by default.
 - **`Case.of()` disambiguation**: Default priorities are unchanged (`Case.of("Room")` still returns `"capital"`), and you can now pass `{ prefer: ["pascal"] }` or `{ types: ["camel", "pascal", "snake"] }` when you need deterministic handling for ambiguous single-word strings.
 - **`Case.type(name, fn)`**: Still attaches `Case[name] = fn` and registers `name` for `Case.of()`, and now returns `fn` instead of `undefined`.
 

@@ -2,7 +2,7 @@
 
 All notable changes to Case. Upgrading from 1.x? See [MIGRATION-v2.md](./MIGRATION-v2.md).
 
-## 2.0.0-rc1 - 2026-12-12
+## 2.0.0-rc1 - 2026-12-14
 
 First release candidate for 2.0.0, published under the `next` dist-tag (`npm install case@next`). `npm install case` continues to install 1.6.3 until 2.0.0 is final.
 
@@ -18,8 +18,9 @@ First release candidate for 2.0.0, published under the `next` dist-tag (`npm ins
 
 ### Added
 
-- **Acronym support (`Case.acronym(...words)`)** — register custom acronyms (`"HTTP"`, `"API"`, `"OAuth"`, `"iOS"`, etc.) so `pascal`, `camel`, `capital`, `header`, `title`, `sentence`, `snake`, `kebab`, `constant`, and `of` preserve and split them cleanly. Resolves [#19](https://github.com/nbubna/Case/issues/19).
-- **`Case.of()` options parameter** — pass `{ types?, prefer?, names?, abbreviations? }` to control candidate types or disambiguate single-word strings like `Case.of("Room", { prefer: ["pascal"] })`. Resolves [#52](https://github.com/nbubna/Case/issues/52).
+- **New built-in converters & utilities**: `Case.dot` (`foo.bar`), `Case.path` (`foo/bar`), `Case.flat` (`foobar`), and `Case.alternate` (`hElLo, WoRlD!`), with named exports, `Case.of()` support for `dot`/`path`/`flat`, and `case/prototype` helpers (`toDotCase`, `toPathCase`, `toFlatCase`).
+- **Acronym support (`Case.acronym(...words)` + per-call `acronyms`)** — register custom acronyms globally or pass `acronyms` per call (e.g. `Case.pascal("http_client", ["HTTP"])`, `Case.of("HTTPClient", { acronyms: ["HTTP"] })`) so converters preserve and split them cleanly with cached compiled regexes. Resolves [#19](https://github.com/nbubna/Case/issues/19).
+- **`Case.of()` options parameter** — pass `{ types?, prefer?, names?, abbreviations?, acronyms? }` to control candidate types, disambiguate single-word strings like `Case.of("Room", { prefer: ["pascal"] })`, or identify with a per-call acronym list (`Case.of("HTTPClient", { acronyms: ["HTTP"] })`). Resolves [#52](https://github.com/nbubna/Case/issues/52).
 - **Opt-in `case/prototype` subpath** — replaces `toCase.js` / `Case.plus.js` as a typed ESM subpath (`import "case/prototype"`).
 - **`Case.type(name, fn)` now returns `fn`** in addition to attaching `Case[name]` and registering the type for `Case.of()`.
 - **First-class TypeScript types** — rewritten in strict TypeScript with bundled declarations (`dist/index.d.ts`, `dist/prototype.d.ts`) and augmentable `CaseAPI` interface.
@@ -30,6 +31,7 @@ First release candidate for 2.0.0, published under the `next` dist-tag (`npm ins
 - Migrated tests from QUnit/PhantomJS to **Vitest 5** with enforced **100% coverage** thresholds (lines, functions, branches, statements).
 - Replaced JSHint and Travis CI with type-aware **`oxlint`**, **`oxfmt`**, **`publint`**, **`attw`**, integration smoke tests, and **GitHub Actions CI** across Linux (Node 22.12.0, 22, 24, 26) and Windows (Node 22).
 - Default branch migrated from `master` to `main`.
+- **`Case.title` keeps small words capitalized after a break.** In 1.x every small word except the first and last was lowercased. A small word after `:`, `;`, `?`, `!`, `.`, `-`, an en dash, or an em dash (optionally followed by `"`, `'`, or `(`) now stays capitalized: `Case.title("hello! a new beginning")` returns `"Hello! A New Beginning"`, and `Case.title("part one - the awakening")` returns `"Part One - The Awakening"`. A comma is not a break (`Case.title("lions, tigers, and bears")` is still `"Lions, Tigers, and Bears"`).
 
 ### Fixed
 
