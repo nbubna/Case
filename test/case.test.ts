@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import Case, {
   _,
   acronym,
+  alternate,
   camel,
   capital,
   constant,
@@ -47,7 +48,7 @@ afterEach(() => {
   for (const key of Object.keys(Case)) {
     if (
       !builtInOrder.includes(key) &&
-      !["_", "of", "flip", "random", "type", "acronym"].includes(key)
+      !["_", "of", "flip", "alternate", "random", "type", "acronym"].includes(key)
     ) {
       delete Case[key];
     }
@@ -142,6 +143,7 @@ describe("Named exports", () => {
     expect(sentence).toBe(Case.sentence);
     expect(of).toBe(Case.of);
     expect(flip).toBe(Case.flip);
+    expect(alternate).toBe(Case.alternate);
     expect(random).toBe(Case.random);
     expect(type).toBe(Case.type);
     expect(acronym).toBe(Case.acronym);
@@ -180,6 +182,16 @@ describe("flip", () => {
   ])("%s", (_name, input, output) => {
     expect(Case.flip(input)).toBe(output);
     expect(Case.flip(output)).toBe(input);
+  });
+});
+
+describe("alternate", () => {
+  it("alternates letter case while preserving non-letters", () => {
+    expect(Case.alternate("Hello, World!")).toBe("hElLo, WoRlD!");
+    expect(Case.alternate("foo_bar123")).toBe("fOo_BaR123");
+    expect(Case.alternate("résumé")).toBe("rÉsUmÉ");
+    expect(Case.alternate(".,?!_ ")).toBe(".,?!_ ");
+    expect(Case.alternate("")).toBe("");
   });
 });
 

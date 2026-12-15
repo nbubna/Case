@@ -98,6 +98,7 @@ export interface CaseAPI {
   ) => string;
   of: CaseOfFn;
   flip: (str: string) => string;
+  alternate: (str: string) => string;
   random: (str: string) => string;
   type: <F extends CaseConverter>(name: string, fn: F) => F;
   acronym: (...words: string[]) => CaseAPI;

@@ -188,6 +188,15 @@ export function flip(str: string): string {
   return str.replace(/\w/g, (l) => (l === _.up.call(l) ? _.low : _.up).call(l));
 }
 
+export function alternate(str: string): string {
+  let lowerNext = true;
+  return str.replace(/\p{L}/gu, (l) => {
+    const out = (lowerNext ? _.low : _.up).call(l);
+    lowerNext = !lowerNext;
+    return out;
+  });
+}
+
 export function random(str: string): string {
   return str.replace(/\w/g, (l) => (Math.round(Math.random()) ? _.up : _.low).call(l));
 }
@@ -213,6 +222,7 @@ const Case: CaseAPI = {
   _,
   of,
   flip,
+  alternate,
   random,
   type,
   acronym,

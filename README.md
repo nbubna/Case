@@ -127,11 +127,14 @@ Case.of("Room", { types: ["camel", "pascal", "snake"] }); // 'pascal'
 Case.flip("FlipMe"); // 'fLIPmE'
 Case.flip("TEST THIS!"); // 'test this!'
 
+Case.alternate("Hello, World!"); // 'hElLo, WoRlD!'
+
 Case.random("Hello!"); // e.g. 'hElLO!'
 ```
 
-- `Case.of(str[, options | names, abbreviations | fill, noApostrophes])` — identifies the case of a string, returning `undefined` if it does not match a known type. Pass an options object `{ types?, prefer?, names?, abbreviations? }` to restrict candidate types or override priority for ambiguous single-word strings (such as `"Room"` matching both `capital` and `pascal`).
+- `Case.of(str[, options | names, abbreviations | fill, noApostrophes])` — identifies the case of a string, returning `undefined` if it does not match a known type. Pass an options object `{ types?, prefer?, names?, abbreviations?, acronyms? }` to restrict candidate types or override priority for ambiguous single-word strings (such as `"Room"` matching both `capital` and `pascal`).
 - `Case.flip(str)` — reverses the case of letters with no other changes.
+- `Case.alternate(str)` — alternates the case of letters (`hElLo, WoRlD!`) with no other changes.
 - `Case.random(str)` — randomizes the case of letters with no other changes.
 
 ### Acronyms
